@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it" data-pal="ghiaccio" data-font="familjen">
+<html lang="it">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -16,18 +16,9 @@
   <meta property="og:image:alt" content="Marco Scarfò, software e AI developer">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#e6eeff">
-  <script>
-    // palette e font scelti nel pannello di prova (o passati nell'indirizzo, per le anteprime)
-    (function () {
-      var d = document.documentElement, q = new URLSearchParams(location.search), s = {};
-      try { s = JSON.parse(localStorage.getItem("ms-colori") || "{}"); } catch (e) {}
-      d.dataset.pal = q.get("p") || s.pal || d.dataset.pal || "ghiaccio";
-      d.dataset.font = q.get("f") || s.font || d.dataset.font || "familjen";
-      d.classList.add("js");
-    })();
-  </script>
-  <link rel="stylesheet" href="fonts.css?v=56">
-  <link rel="stylesheet" href="style.css?v=56">
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="fonts.css?v=61">
+  <link rel="stylesheet" href="style.css?v=61">
 </head>
 <body>
   <header class="nav">
@@ -273,15 +264,6 @@
 
   <footer class="footer"><span>© 2026 Marco Scarfò</span><a href="#top">Torna su ↑</a></footer>
 
-  <!-- PROVA: palette e font da confrontare dal vivo -->
-  <div class="tryout" id="tryout">
-    <button type="button" class="tryout-toggle" id="tryout-toggle" aria-expanded="false" aria-controls="tryout-panel"><span class="tryout-dots" aria-hidden="true"><i></i><i></i><i></i></span>Prova i colori</button>
-    <div class="tryout-panel" id="tryout-panel" hidden>
-      <p class="tryout-label">Colori</p>
-      <div class="tryout-row" id="tryout-pal"></div>
-    </div>
-  </div>
-
   <!-- DETTAGLIO PROGETTO -->
   <dialog class="modal" id="modal" aria-labelledby="modal-title">
     <button class="modal-close" aria-label="Chiudi">×</button>
@@ -299,6 +281,6 @@
     <button class="lb-btn lb-next" data-lb="1" aria-label="Immagine successiva">→</button>
   </dialog>
 
-  <script src="app.js?v=56"></script>
+  <script src="app.js?v=61"></script>
 </body>
 </html>

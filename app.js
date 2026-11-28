@@ -585,17 +585,17 @@ const ominoSVG = () => `<svg class="omino" viewBox="0 0 220 292" aria-hidden="tr
     <path class="om-arm" d="M84 124 Q66 148 52 168"/>
     <circle class="om-cuff" cx="53" cy="166" r="6"/>
     <circle class="om-skin om-hand-l" cx="50" cy="172" r="8.5"/>
-    <rect class="om-skin" x="103" y="94" width="14" height="22" rx="6"/>
-    <rect class="om-suit" x="78" y="112" width="64" height="98" rx="20"/>
-    <path class="om-shirt" d="M96 112 L110 150 L124 112 Z"/>
-    <g class="om-tiegrp"><path class="om-tie" d="M106 115 L114 115 L112 123 L108 123 Z"/>
-    <path class="om-tie" d="M108 123 L112 123 L115.5 152 L110 159 L104.5 152 Z"/></g>
-    <path class="om-lapel" d="M96 112 L110 150 L95 134 L88 116 Z"/>
-    <path class="om-lapel" d="M124 112 L110 150 L125 134 L132 116 Z"/>
-    <path class="om-tie" d="M127 127 L136 127 L131.5 121 Z"/>
-    <circle class="om-lapel" cx="110" cy="170" r="2.4"/>
-    <circle class="om-lapel" cx="110" cy="185" r="2.4"/>
+    <rect class="om-skin" x="103" y="100" width="14" height="16" rx="6"/>
+    <rect class="om-suit" x="78" y="112" width="64" height="98" rx="16"/>
+    <path class="om-shirt" d="M94 112 L110 164 L126 112 Z"/>
+    <path class="om-tie" d="M106.5 114 L113.5 114 L112 123 L108 123 Z"/>
+    <path class="om-tie" d="M108 123.5 L112 123.5 L114.5 146 L110 152 L105.5 146 Z"/>
+    <path class="om-lapel" d="M94 112 L110 164 L96 146 L87 117 Z"/>
+    <path class="om-lapel" d="M126 112 L110 164 L124 146 L133 117 Z"/>
+    <circle class="om-lapel" cx="110" cy="176" r="2.4"/>
+    <circle class="om-lapel" cx="110" cy="190" r="2.4"/>
     <g class="om-arm-r"><path class="om-arm" d="M136 124 Q154 148 168 168"/><circle class="om-cuff" cx="167" cy="166" r="6"/><circle class="om-skin om-hand-r" cx="170" cy="172" r="8.5"/></g>
+    <g transform="translate(0 6)">
     <circle class="om-skin" cx="79" cy="73" r="6"/>
     <circle class="om-skin" cx="141" cy="73" r="6"/>
     <circle class="om-skin" cx="110" cy="69" r="32"/>
@@ -606,6 +606,7 @@ const ominoSVG = () => `<svg class="omino" viewBox="0 0 220 292" aria-hidden="tr
     <circle class="om-cheek" cx="89" cy="85" r="5"/>
     <circle class="om-cheek" cx="131" cy="85" r="5"/>
     <path class="om-smile" d="M101 86 Q110 94 119 86"/>
+    </g>
   </g>
 </svg>`;
 document.querySelectorAll("[data-omino]").forEach((w) => w.insertAdjacentHTML("beforeend", ominoSVG()));
@@ -614,7 +615,6 @@ const reactions = [
   ["is-waving", "Ciao, sono Marco!"],
   ["is-jumping", "Partiamo?"],
   ["is-winking", "Te lo spiego in due righe."],
-  ["is-tie", "Un attimo, sistemo la cravatta."],
   ["is-curls", "I ricci non si toccano!"],
   ["is-spin", "Un giro e torno al lavoro."],
 ];
@@ -885,28 +885,6 @@ const spy = new IntersectionObserver((entries) => {
   });
 }, { rootMargin: "-40% 0px -55% 0px" });
 document.querySelectorAll("main section[id]").forEach((s) => spy.observe(s));
-
-// ---------- Pannello di prova: palette e font ----------
-const PALETTES = [
-  ["ghiaccio", "Ghiaccio", "#e6eeff", "#1f45ff"],
-  ["cobalto", "Cobalto", "#1d3fd1", "#ffffff"],
-];
-const root = document.documentElement;
-const palEl = document.getElementById("tryout-pal");
-palEl.innerHTML = PALETTES.map(([id, name, bg, a]) => `<button type="button" data-pal="${id}" aria-pressed="false"><span class="sw" style="background:${bg};--a:${a}"></span>${name}</button>`).join("");
-function syncTryout() {
-  palEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.pal === root.dataset.pal));
-  try { localStorage.setItem("ms-colori", JSON.stringify({ pal: root.dataset.pal })); } catch (e) {}
-}
-palEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; root.dataset.pal = b.dataset.pal; syncTryout(); });
-const tryToggle = document.getElementById("tryout-toggle"), tryPanel = document.getElementById("tryout-panel");
-tryToggle.addEventListener("click", () => {
-  const open = tryPanel.hidden;
-  tryPanel.hidden = !open;
-  tryToggle.setAttribute("aria-expanded", open);
-});
-document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !tryPanel.hidden) { tryPanel.hidden = true; tryToggle.setAttribute("aria-expanded", "false"); } });
-syncTryout();
 
 glueLastWord();
 observeReveal();
