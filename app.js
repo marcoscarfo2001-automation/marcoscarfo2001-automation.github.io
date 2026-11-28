@@ -700,7 +700,7 @@ legend.addEventListener("click", (e) => {
 });
 
 // ---------- Magia: il cubo che si mescola e si risolve in un istante ----------
-const cube = document.getElementById("cube"), cubeHint = document.getElementById("cube-hint");
+const cube = document.getElementById("cube");
 const cubeColors = ["#ffffff", "#3a5cff", "#8fd3ff", "#13226b", "#e0a0a5", "#35c6e8"];
 cube.innerHTML = cubeColors.map((c) => `<span class="face">${"<i></i>".repeat(9).replaceAll("<i>", `<i style="--k:${c}">`)}</span>`).join("");
 const stickers = [...cube.querySelectorAll("i")];
@@ -709,7 +709,6 @@ document.getElementById("cube-btn").addEventListener("click", () => {
   if (cubeBusy) return;
   cubeBusy = true;
   cube.classList.add("is-fast");
-  cubeHint.textContent = "Mescolo…";
   let n = 0;
   const mix = setInterval(() => {
     stickers.forEach((st) => st.style.setProperty("--k", cubeColors[Math.floor(Math.random() * 6)]));
@@ -718,8 +717,7 @@ document.getElementById("cube-btn").addEventListener("click", () => {
       setTimeout(() => {
         stickers.forEach((st, i) => st.style.setProperty("--k", cubeColors[Math.floor(i / 9)]));
         cube.classList.remove("is-fast");
-        cubeHint.textContent = "E risolto, in un istante.";
-        setTimeout(() => { cubeHint.textContent = "Tocca il cubo"; cubeBusy = false; }, 2600);
+        setTimeout(() => { cubeBusy = false; }, 600);
       }, 500);
     }
   }, 160);

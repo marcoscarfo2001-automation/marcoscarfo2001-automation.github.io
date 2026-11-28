@@ -669,7 +669,10 @@ p { text-wrap: pretty; }
   .side ul { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 760px) {
-  .magic-card { grid-template-columns: 1fr; justify-items: start; gap: var(--s2); }
+  .magic-card { grid-template-columns: 1fr; gap: var(--s3); }
+  .magic-stage { justify-self: center; }
+  .cube { --c: 120px; }
+  .cube-btn { padding: 24px; }
   .ledger li { grid-template-columns: 1fr auto; gap: 8px var(--s2); padding: 22px 0; }
   .lg-what, .lg-desc { grid-column: 1 / -1; }
   .lg-when { grid-row: 1; }
