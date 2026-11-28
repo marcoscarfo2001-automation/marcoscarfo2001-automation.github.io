@@ -200,24 +200,6 @@ const projects = [
       ["assets/db-dwh.jpg", "Data warehouse"],
     ],
   },
-  {
-    id: "appunti",
-    group: "personale",
-    kind: "Progetto personale",
-    year: "2026",
-    title: "APPunti",
-    foot: "Personale, da solo",
-    hook: "Un'app per i miei appunti: le cartelle diventano stelle, i temi costellazioni, e ogni linea dice perché due idee sono vicine.",
-    cover: "stars",
-    tags: ["Similarità tra testi", "Grafo", "Agenda", "Chat"],
-    story: [
-      "Guardo mille cose diverse, da un podcast sull'etica dell'AI a un dibattito su chi faccia la pizza migliore. Volevo un posto dove queste idee stessero vicino ai progetti, all'università e agli hobby, e soprattutto si parlassero.",
-      "Ho studiato la similarità, cioè cosa rende vicini due appunti scritti a mesi di distanza e quando un legame merita di essere disegnato. Quelle domande sono diventate criteri, e i criteri linee.",
-      "Le cartelle sono stelle, i temi che le attraversano costellazioni, e ogni linea porta scritto il suo perché. Intorno ci sono un'agenda e una chat a cui chiedere qualsiasi cosa.",
-    ],
-    role: "Progetto personale.",
-    gallery: [],
-  },
 ];
 
 // ---------- A capo ----------
@@ -378,15 +360,6 @@ const covers = {
       <span class="stop me" style="left:66%"></span>
       <span class="stop" style="left:88%"></span>
     </div>`,
-  stars: () => {
-    const st = [[70, 80, "Università"], [130, 52], [176, 104], [112, 140], [262, 62, "Progetti"], [318, 112], [282, 170], [336, 214], [74, 226, "Podcast"], [156, 250], [222, 206]];
-    const ln = [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [8, 9], [9, 10], [10, 6]];
-    return `<div class="cover cover-stars"><svg viewBox="0 0 400 320" aria-hidden="true">
-      ${ln.map(([a, b]) => `<line x1="${st[a][0]}" y1="${st[a][1]}" x2="${st[b][0]}" y2="${st[b][1]}"/>`).join("")}
-      <line class="hot" x1="${st[3][0]}" y1="${st[3][1]}" x2="${st[10][0]}" y2="${st[10][1]}"/>
-      ${st.map(([x, y, t], i) => `<circle cx="${x}" cy="${y}" r="${t ? 6 : 3.5}" class="${t ? "big" : ""}" style="--d:${i}"/>${t ? `<text x="${x + 12}" y="${y + 4}">${t}</text>` : ""}`).join("")}
-    </svg><span class="why">Stesso tema: etica dell'AI</span></div>`;
-  },
   schema: () => {
     const dims = [["Utente", 70, 50], ["Brano", 330, 50], ["Tempo", 40, 190], ["Artista", 360, 190], ["Genere", 200, 250]];
     const subs = [["Età", 70, -10, 0], ["Album", 330, -10, 1], ["Etichetta", 350, 250, 3]];
@@ -709,6 +682,48 @@ bridge.addEventListener("pointerover", (e) => {
 addEventListener("resize", () => requestAnimationFrame(drawBridge));
 document.fonts?.ready.then(drawBridge);
 drawBridge();
+
+// ---------- Ponte: dove ho imparato ogni competenza ----------
+const legend = document.getElementById("legend");
+let legendPinned = null;
+function focusSrc(src) {
+  bridge.classList.toggle("has-focus", !!src);
+  bridge.querySelectorAll(".side li").forEach((li) => li.classList.toggle("is-lit", !!src && li.dataset.src.split(" ").includes(src)));
+  legend.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.src === src));
+}
+legend.addEventListener("pointerover", (e) => { const b = e.target.closest("button"); if (b) focusSrc(b.dataset.src); });
+legend.addEventListener("pointerleave", () => focusSrc(legendPinned));
+legend.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  legendPinned = legendPinned === b.dataset.src ? null : b.dataset.src;
+  focusSrc(legendPinned);
+});
+
+// ---------- Magia: il cubo che si mescola e si risolve in un istante ----------
+const cube = document.getElementById("cube"), cubeHint = document.getElementById("cube-hint");
+const cubeColors = ["#ffffff", "#3a5cff", "#8fd3ff", "#13226b", "#e0a0a5", "#35c6e8"];
+cube.innerHTML = cubeColors.map((c) => `<span class="face">${"<i></i>".repeat(9).replaceAll("<i>", `<i style="--k:${c}">`)}</span>`).join("");
+const stickers = [...cube.querySelectorAll("i")];
+let cubeBusy = false;
+document.getElementById("cube-btn").addEventListener("click", () => {
+  if (cubeBusy) return;
+  cubeBusy = true;
+  cube.classList.add("is-fast");
+  cubeHint.textContent = "Mescolo…";
+  let n = 0;
+  const mix = setInterval(() => {
+    stickers.forEach((st) => st.style.setProperty("--k", cubeColors[Math.floor(Math.random() * 6)]));
+    if (++n === 6) {
+      clearInterval(mix);
+      setTimeout(() => {
+        stickers.forEach((st, i) => st.style.setProperty("--k", cubeColors[Math.floor(i / 9)]));
+        cube.classList.remove("is-fast");
+        cubeHint.textContent = "E risolto, in un istante.";
+        setTimeout(() => { cubeHint.textContent = "Tocca il cubo"; cubeBusy = false; }, 2600);
+      }, 500);
+    }
+  }, 160);
+});
 
 // ---------- Metodo: l'onda si disegna mentre scorri ----------
 const track = document.getElementById("method-track");
