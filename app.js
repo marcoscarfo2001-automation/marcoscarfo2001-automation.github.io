@@ -55,13 +55,13 @@ const projects = [
     year: "2026",
     title: "Gestionale da campo",
     foot: "In azienda, 2026",
-    hook: "Un'app per i tecnici di un'azienda di impianti, che dal cantiere timbrano e fanno firmare il foglio di lavoro.",
+    hook: "Un'app per i tecnici di un'azienda di impianti, che dal cantiere timbrano e fanno firmare il foglio di lavoro. Oggi è in produzione.",
     cover: "screens",
     tags: ["React", "Express", "PostgreSQL", "PWA", "Replit Agent"],
     story: [
       "Un'app da installare sul telefono. Il manager pianifica i turni, i tecnici timbrano con la verifica della posizione e compilano il foglio di lavoro dal cantiere, con foto e dettatura vocale. Alla fine il cliente firma e il PDF è pronto.",
       "La timbratura vale solo entro 80 metri dal magazzino. Le foto scattate senza rete restano sul telefono e partono da sole quando torna il segnale.",
-      "Prima che le ore arrivino al gestionale, un semaforo mostra all'amministrazione quali giornate sono complete. L'applicazione l'ho sviluppata guidando l'agente AI di Replit.",
+      "Prima che le ore arrivino al gestionale, un semaforo mostra all'amministrazione quali giornate sono complete. L'applicazione l'ho sviluppata guidando l'agente AI di Replit, e oggi i tecnici la aprono ogni mattina.",
     ],
     role: "Progettazione funzionale su lavagna, architettura e integrazioni, sviluppo con l'agente AI di Replit, relazione tecnica.",
     gallery: [
@@ -199,6 +199,24 @@ const projects = [
       ["assets/db-er.jpg", "Modello concettuale"],
       ["assets/db-dwh.jpg", "Data warehouse"],
     ],
+  },
+  {
+    id: "appunti",
+    group: "personale",
+    kind: "Progetto personale",
+    year: "2026",
+    title: "APPunti",
+    foot: "Personale, da solo",
+    hook: "Un'app per i miei appunti: le cartelle diventano stelle, i temi costellazioni, e ogni linea dice perché due idee sono vicine.",
+    cover: "stars",
+    tags: ["Similarità tra testi", "Grafo", "Agenda", "Chat"],
+    story: [
+      "Guardo mille cose diverse, da un podcast sull'etica dell'AI a un dibattito su chi faccia la pizza migliore. Volevo un posto dove queste idee stessero vicino ai progetti, all'università e agli hobby, e soprattutto si parlassero.",
+      "Ho studiato la similarità, cioè cosa rende vicini due appunti scritti a mesi di distanza e quando un legame merita di essere disegnato. Quelle domande sono diventate criteri, e i criteri linee.",
+      "Le cartelle sono stelle, i temi che le attraversano costellazioni, e ogni linea porta scritto il suo perché. Intorno ci sono un'agenda e una chat a cui chiedere qualsiasi cosa.",
+    ],
+    role: "Progetto personale.",
+    gallery: [],
   },
 ];
 
@@ -360,6 +378,15 @@ const covers = {
       <span class="stop me" style="left:66%"></span>
       <span class="stop" style="left:88%"></span>
     </div>`,
+  stars: () => {
+    const st = [[70, 80, "Università"], [130, 52], [176, 104], [112, 140], [262, 62, "Progetti"], [318, 112], [282, 170], [336, 214], [74, 226, "Podcast"], [156, 250], [222, 206]];
+    const ln = [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [8, 9], [9, 10], [10, 6]];
+    return `<div class="cover cover-stars"><svg viewBox="0 0 400 320" aria-hidden="true">
+      ${ln.map(([a, b]) => `<line x1="${st[a][0]}" y1="${st[a][1]}" x2="${st[b][0]}" y2="${st[b][1]}"/>`).join("")}
+      <line class="hot" x1="${st[3][0]}" y1="${st[3][1]}" x2="${st[10][0]}" y2="${st[10][1]}"/>
+      ${st.map(([x, y, t], i) => `<circle cx="${x}" cy="${y}" r="${t ? 6 : 3.5}" class="${t ? "big" : ""}" style="--d:${i}"/>${t ? `<text x="${x + 12}" y="${y + 4}">${t}</text>` : ""}`).join("")}
+    </svg><span class="why">Stesso tema: etica dell'AI</span></div>`;
+  },
   schema: () => {
     const dims = [["Utente", 70, 50], ["Brano", 330, 50], ["Tempo", 40, 190], ["Artista", 360, 190], ["Genere", 200, 250]];
     const subs = [["Età", 70, -10, 0], ["Album", 330, -10, 1], ["Etichetta", 350, 250, 3]];
@@ -546,19 +573,65 @@ renderAlbum();
 // ---------- Nel mezzo: le linee che collegano persone, io e tecnica ----------
 const bridge = document.getElementById("bridge");
 const bridgeSvg = document.getElementById("bridge-lines");
-const core = document.getElementById("bridge-core").querySelector(".core-disc");
+// ---------- L'omino ----------
+// disegnato con forme semplici: tiene una linea per mano, sbatte le palpebre, saluta se lo tocchi
+const ominoSVG = () => `<svg class="omino" viewBox="0 0 220 256" aria-hidden="true">
+  <ellipse class="om-shadow" cx="110" cy="248" rx="50" ry="7"/>
+  <g class="om-body">
+    <rect class="om-pants" x="88" y="190" width="17" height="50" rx="8"/>
+    <rect class="om-pants" x="115" y="190" width="17" height="50" rx="8"/>
+    <ellipse class="om-shoe" cx="94" cy="242" rx="14" ry="7"/>
+    <ellipse class="om-shoe" cx="127" cy="242" rx="14" ry="7"/>
+    <path class="om-arm om-arm-l" d="M84 136 Q62 152 48 172"/>
+    <circle class="om-skin om-hand-l" cx="46" cy="174" r="9"/>
+    <rect class="om-skin" x="103" y="104" width="14" height="18" rx="6"/>
+    <rect class="om-hoodie" x="76" y="118" width="68" height="84" rx="26"/>
+    <rect class="om-pocket" x="92" y="168" width="36" height="16" rx="8"/>
+    <line class="om-string" x1="103" y1="126" x2="102" y2="146"/>
+    <line class="om-string" x1="117" y1="126" x2="118" y2="146"/>
+    <g class="om-arm-r"><path class="om-arm" d="M136 136 Q158 152 172 172"/><circle class="om-skin om-hand-r" cx="174" cy="174" r="9"/></g>
+    <circle class="om-skin" cx="74" cy="78" r="7"/>
+    <circle class="om-skin" cx="146" cy="78" r="7"/>
+    <circle class="om-skin" cx="110" cy="74" r="36"/>
+    <path class="om-hair" d="M74 72 C72 44 92 34 112 35 C134 35 150 48 146 72 C140 60 128 54 116 57 C106 50 90 55 80 66 Z"/>
+    <path class="om-hair" d="M104 38 Q110 24 124 28 Q114 31 113 39 Z"/>
+    <g class="om-eyes"><ellipse class="om-dark om-eye" cx="97" cy="79" rx="4.5" ry="5.5"/><ellipse class="om-dark om-eye" cx="123" cy="79" rx="4.5" ry="5.5"/></g>
+    <circle class="om-cheek" cx="89" cy="91" r="5"/>
+    <circle class="om-cheek" cx="131" cy="91" r="5"/>
+    <path class="om-smile" d="M101 92 Q110 100 119 92"/>
+  </g>
+</svg>`;
+document.querySelectorAll("[data-omino]").forEach((w) => w.insertAdjacentHTML("beforeend", ominoSVG()));
+const wave = (w) => { w.classList.remove("is-waving"); void w.offsetWidth; w.classList.add("is-waving"); };
+document.querySelectorAll("[data-omino]").forEach((w) => w.addEventListener("click", () => { wave(w); nextLine(); }));
+// le domande che faccio prima di scrivere codice, una alla volta nel fumetto
+const omLines = ["Come lavori oggi?", "Dove perdi tempo?", "Disegniamolo su un foglio.", "Questo si può automatizzare.", "Te lo spiego semplice."];
+const omBubble = document.getElementById("om-bubble");
+let omIndex = 0;
+function nextLine() {
+  omBubble.classList.add("is-out");
+  setTimeout(() => { omIndex = (omIndex + 1) % omLines.length; omBubble.textContent = omLines[omIndex]; omBubble.classList.remove("is-out"); }, 260);
+}
+if (!reduceMotion) {
+  setInterval(() => { if (!document.hidden) nextLine(); }, 2800);
+  const contactOm = document.querySelector(".om-contact");
+  new IntersectionObserver(([en]) => { if (en.isIntersecting) wave(contactOm); }, { threshold: 0.6 }).observe(contactOm);
+  setInterval(() => { const r = contactOm.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) wave(contactOm); }, 6000);
+}
+const bridgeOm = document.querySelector('[data-omino="bridge"]');
 const NS = "http://www.w3.org/2000/svg";
 function drawBridge() {
   bridgeSvg.innerHTML = "";
   if (getComputedStyle(bridgeSvg).display === "none") return;
-  const b = bridge.getBoundingClientRect(), c = core.getBoundingClientRect();
-  const cx = c.left + c.width / 2 - b.left, cy = c.top + c.height / 2 - b.top, rad = c.width / 2;
+  const b = bridge.getBoundingClientRect();
+  const hand = (sel) => { const r = bridgeOm.querySelector(sel).getBoundingClientRect(); return [r.left + r.width / 2 - b.left, r.top + r.height / 2 - b.top]; };
+  const [hlx, hly] = hand(".om-hand-l"), [hrx, hry] = hand(".om-hand-r");
   bridgeSvg.setAttribute("viewBox", `0 0 ${b.width} ${b.height}`);
   bridge.querySelectorAll("[data-node]").forEach((li, k) => {
     const r = li.getBoundingClientRect();
     const left = li.closest(".side-people") !== null;
     const x0 = left ? r.right - b.left : r.left - b.left, y0 = r.top + r.height / 2 - b.top;
-    const x1 = left ? cx - rad : cx + rad, y1 = cy + (y0 - cy) * 0.18;
+    const x1 = left ? hlx : hrx, y1 = left ? hly : hry;
     const mx = (x0 + x1) / 2;
     // le persone portano verso di me, io porto verso la tecnica
     const d = left ? `M ${x0} ${y0} C ${mx} ${y0}, ${mx} ${y1}, ${x1} ${y1}` : `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y0}, ${x0} ${y0}`;
@@ -580,6 +653,7 @@ bridge.addEventListener("pointerover", (e) => {
   const nodes = [...bridge.querySelectorAll("[data-node]")];
   const paths = [...bridgeSvg.querySelectorAll("path.base")];
   paths.forEach((p, k) => { p.style.stroke = li && nodes[k] === li ? "var(--feature-accent)" : ""; });
+  bridgeOm.style.setProperty("--look", li ? (li.closest(".side-people") ? -1 : 1) : 0);
 });
 addEventListener("resize", () => requestAnimationFrame(drawBridge));
 document.fonts?.ready.then(drawBridge);
@@ -763,31 +837,17 @@ document.querySelectorAll("main section[id]").forEach((s) => spy.observe(s));
 
 // ---------- Pannello di prova: palette e font ----------
 const PALETTES = [
-  ["cobalto", "Cobalto", "#1d3fd1", "#ffffff"],
-  ["notte", "Notte", "#091030", "#6fa8ff"],
-  ["petrolio", "Petrolio", "#062a3c", "#62d6e2"],
   ["ghiaccio", "Ghiaccio", "#e6eeff", "#1f45ff"],
-  ["inchiostro", "Inchiostro", "#f4f5f2", "#101a3c"],
-];
-const FONTS = [
-  ["bricolage", "Bricolage Grotesque", "con Hanken Grotesk", '"Bricolage Grotesque"', 700, "normal"],
-  ["schibsted", "Schibsted Grotesk", "un solo font", '"Schibsted Grotesk"', 800, "normal"],
-  ["familjen", "Familjen Grotesk", "con Onest", '"Familjen Grotesk"', 700, "normal"],
-  ["newsreader", "Newsreader", "con IBM Plex", "Newsreader", 500, "normal"],
-  ["instrument", "Instrument Serif", "con Inter, come all'inizio", '"Instrument Serif"', 400, "italic"],
+  ["cobalto", "Cobalto", "#1d3fd1", "#ffffff"],
 ];
 const root = document.documentElement;
-const palEl = document.getElementById("tryout-pal"), fontEl = document.getElementById("tryout-font");
+const palEl = document.getElementById("tryout-pal");
 palEl.innerHTML = PALETTES.map(([id, name, bg, a]) => `<button type="button" data-pal="${id}" aria-pressed="false"><span class="sw" style="background:${bg};--a:${a}"></span>${name}</button>`).join("");
-fontEl.innerHTML = FONTS.map(([id, name, note, fam, w, st]) => `<button type="button" data-font="${id}" aria-pressed="false"><b style="font-family:${fam};font-weight:${w};font-style:${st}">${name}</b><small>${note}</small></button>`).join("");
 function syncTryout() {
   palEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.pal === root.dataset.pal));
-  fontEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.font === root.dataset.font));
-  try { localStorage.setItem("ms-prova", JSON.stringify({ pal: root.dataset.pal, font: root.dataset.font })); } catch (e) {}
+  try { localStorage.setItem("ms-colori", JSON.stringify({ pal: root.dataset.pal })); } catch (e) {}
 }
-function relayout() { setTimeout(() => { drawBridge(); buildMethod(); }, 60); document.fonts?.ready.then(() => { drawBridge(); buildMethod(); }); }
 palEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; root.dataset.pal = b.dataset.pal; syncTryout(); });
-fontEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; root.dataset.font = b.dataset.font; syncTryout(); relayout(); });
 const tryToggle = document.getElementById("tryout-toggle"), tryPanel = document.getElementById("tryout-panel");
 tryToggle.addEventListener("click", () => {
   const open = tryPanel.hidden;

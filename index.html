@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it" data-pal="cobalto" data-font="bricolage">
+<html lang="it" data-pal="ghiaccio" data-font="familjen">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -15,19 +15,19 @@
   <meta property="og:image:height" content="627">
   <meta property="og:image:alt" content="Marco Scarfò, software e AI developer">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#1d3fd1">
+  <meta name="theme-color" content="#e6eeff">
   <script>
     // palette e font scelti nel pannello di prova (o passati nell'indirizzo, per le anteprime)
     (function () {
       var d = document.documentElement, q = new URLSearchParams(location.search), s = {};
-      try { s = JSON.parse(localStorage.getItem("ms-prova") || "{}"); } catch (e) {}
-      d.dataset.pal = q.get("p") || s.pal || d.dataset.pal || "cobalto";
-      d.dataset.font = q.get("f") || s.font || d.dataset.font || "bricolage";
+      try { s = JSON.parse(localStorage.getItem("ms-colori") || "{}"); } catch (e) {}
+      d.dataset.pal = q.get("p") || s.pal || d.dataset.pal || "ghiaccio";
+      d.dataset.font = q.get("f") || s.font || d.dataset.font || "familjen";
       d.classList.add("js");
     })();
   </script>
-  <link rel="stylesheet" href="fonts.css?v=50">
-  <link rel="stylesheet" href="style.css?v=50">
+  <link rel="stylesheet" href="fonts.css?v=52">
+  <link rel="stylesheet" href="style.css?v=52">
 </head>
 <body>
   <header class="nav">
@@ -36,6 +36,7 @@
       <a href="#mezzo">Nel mezzo</a>
       <a href="#progetti">Progetti</a>
       <a href="#dataware">Dataware</a>
+      <a href="#percorso">Percorso</a>
       <a href="#metodo">Metodo</a>
     </nav>
     <a class="btn btn-sm" href="#contatti">Scrivimi</a>
@@ -48,7 +49,7 @@
         <p class="kicker hero-in" style="--d:0">Software e AI developer</p>
         <h1 class="hero-name" aria-label="Marco Scarfò"><span class="line">Marco</span><span class="line">Scarfò</span></h1>
         <p class="hero-lede hero-in" style="--d:5">
-          Laureato in ICT, oggi frequento la magistrale in Intelligenza Artificiale.
+          Laureato in ICT, oggi frequento la magistrale in Informatica, indirizzo Intelligenza Artificiale.
           In azienda costruisco automazioni e software che usano l'AI, partendo da come le persone lavorano davvero.
         </p>
         <div class="hero-cta hero-in" style="--d:6">
@@ -69,8 +70,8 @@
       </div>
 
       <ul class="facts">
-        <li class="hero-in" style="--d:7"><span>Oggi</span><b>Magistrale in Intelligenza Artificiale</b></li>
-        <li class="hero-in" style="--d:8"><span>In azienda</span><b>Automazioni e software con l'AI</b></li>
+        <li class="hero-in" style="--d:7"><span>In azienda</span><b>Software analyst e developer</b></li>
+        <li class="hero-in" style="--d:8"><span>All'università</span><b>Magistrale in Informatica, indirizzo IA</b></li>
         <li class="hero-in" style="--d:9"><span>La tesi</span><button type="button" data-open="dataware">Dataware, il rischio nelle privacy policy</button></li>
         <li class="hero-in" style="--d:10"><span>Hackathon</span><button type="button" data-open="playence">1° posto con Playence</button></li>
       </ul>
@@ -82,7 +83,7 @@
         <h2 class="sec-title reveal">Lo sviluppatore che sta <span class="hl">nel mezzo</span></h2>
         <div class="middle-text reveal">
           <p>La triennale in ICT è un percorso ibrido, in cui l'informatica si studia accanto a sociologia, diritto e comunicazione. Mi ha insegnato a capire le esigenze delle persone prima di scrivere una riga di codice.</p>
-          <p>Con la magistrale in Intelligenza Artificiale, al Dipartimento di Informatica, sto rafforzando la parte tecnica. L'obiettivo è guidare l'innovazione senza perdere di vista gli aspetti umani, etici e sociali.</p>
+          <p>Con la magistrale in Informatica, indirizzo Intelligenza Artificiale, sto rafforzando la parte tecnica. L'obiettivo è guidare l'innovazione senza perdere di vista gli aspetti umani, etici e sociali.</p>
         </div>
       </div>
 
@@ -99,7 +100,9 @@
           </ul>
         </div>
         <div class="core" id="bridge-core">
-          <div class="core-disc"><span>Io</span></div>
+          <div class="om-wrap" data-omino="bridge">
+            <p class="om-bubble" id="om-bubble" aria-live="polite">Come lavori oggi?</p>
+          </div>
           <p>In azienda traduco quello che serve a chi lavora in automazioni e software con l'AI.</p>
         </div>
         <div class="side side-tech">
@@ -113,6 +116,7 @@
           </ul>
         </div>
       </div>
+      <blockquote class="quote reveal"><p>La parte tecnica si impara, quella umana bisogna volerla vedere.</p></blockquote>
     </section>
 
     <!-- PROGETTI: il mazzo completo, le figurine si girano quando arrivi -->
@@ -120,12 +124,13 @@
       <div class="sec-head">
         <div>
           <h2 class="sec-title reveal">Il mazzo completo</h2>
-          <p class="sec-sub reveal">La parte tecnica si vede qui. Quattro progetti dal lavoro in azienda e quattro dall'università: apri una figurina per vedere schermate, strumenti e il mio ruolo. Nei lavori in azienda, i nomi di clienti e sistemi sono omessi.</p>
+          <p class="sec-sub reveal">La parte tecnica si vede qui. Quattro progetti dal lavoro in azienda, quattro dall'università e uno personale: apri una figurina per vedere schermate, strumenti e il mio ruolo. Nei lavori in azienda, i nomi di clienti e sistemi sono omessi.</p>
         </div>
         <div class="chips" id="filters" role="group" aria-label="Filtra i progetti">
           <button type="button" data-filter="all" aria-pressed="true">Tutte <sup></sup></button>
           <button type="button" data-filter="lavoro" aria-pressed="false">In azienda <sup></sup></button>
           <button type="button" data-filter="uni" aria-pressed="false">Università <sup></sup></button>
+          <button type="button" data-filter="personale" aria-pressed="false">Personali <sup></sup></button>
         </div>
       </div>
       <div class="album" id="album"></div>
@@ -173,6 +178,59 @@
       </div>
     </section>
 
+    <!-- PERCORSO: lavoro, studio e le esperienze in cui ho imparato a spiegare -->
+    <section id="percorso" class="path">
+      <div class="path-head">
+        <h2 class="sec-title reveal">Il percorso</h2>
+        <p class="sec-sub reveal">Lavoro, studio e le esperienze che mi hanno insegnato a spiegare quello che faccio, anche a chi non viene dall'informatica.</p>
+        <a class="btn btn-ghost reveal" href="https://www.linkedin.com/in/marco-scarfo-work/" target="_blank" rel="noopener">Il profilo LinkedIn ↗</a>
+      </div>
+      <ol class="ledger">
+        <li class="reveal">
+          <span class="lg-when">Dal 2026</span>
+          <div class="lg-what"><h3>Software analyst e developer</h3><p class="lg-where">In azienda, a Torino</p></div>
+          <p class="lg-desc">Dopo il tirocinio sono rimasto nella stessa azienda. Analizzo i processi e sviluppo software e automazioni con l'AI.</p>
+          <span class="lg-tag">Lavoro</span>
+        </li>
+        <li class="reveal">
+          <span class="lg-when">Dal 2026</span>
+          <div class="lg-what"><h3>Tutor di laboratorio informatico</h3><p class="lg-where">Università di Torino</p></div>
+          <p class="lg-desc">Ogni settimana seguo gli studenti nei laboratori di Design di applicazioni web, con JavaScript, e di Basi di dati e data mining, con SQL.</p>
+          <span class="lg-tag">Insegnare</span>
+        </li>
+        <li class="reveal">
+          <span class="lg-when">Dal 2026</span>
+          <div class="lg-what"><h3>Magistrale in Informatica, indirizzo Intelligenza Artificiale</h3><p class="lg-where">Università di Torino</p></div>
+          <p class="lg-desc">Il passo per rafforzare la parte tecnica, dopo una triennale che mi ha dato le basi umane e sociali.</p>
+          <span class="lg-tag">Studio</span>
+        </li>
+        <li class="reveal">
+          <span class="lg-when">Feb – set 2026</span>
+          <div class="lg-what"><h3>AI automation developer, tirocinio</h3><p class="lg-where">In azienda, a Torino</p></div>
+          <p class="lg-desc">Workflow in n8n, integrazioni via API e agenti AI. Il gestionale da campo nato in quei mesi oggi è in produzione.</p>
+          <span class="lg-tag">Lavoro</span>
+        </li>
+        <li class="reveal">
+          <span class="lg-when">2025 – 2026</span>
+          <div class="lg-what"><h3>Rubrica video sulle notizie tech</h3><p class="lg-where">Corso di laurea in ICT, come borsista</p></div>
+          <p class="lg-desc">Sceglievo i temi, scrivevo i video e li presentavo, raccontando pro e contro della tecnologia in modo semplice.</p>
+          <span class="lg-tag">Raccontare</span>
+        </li>
+        <li class="reveal">
+          <span class="lg-when">2023 – 2026</span>
+          <div class="lg-what"><h3>Laurea triennale in ICT, 107/110</h3><p class="lg-where">Università di Torino</p></div>
+          <p class="lg-desc">Informatica accanto a comunicazione, sociologia, diritto ed economia. La tesi è <button type="button" class="inline-open" data-open="dataware">Dataware</button>.</p>
+          <span class="lg-tag">Studio</span>
+        </li>
+        <li class="reveal">
+          <span class="lg-when">2023</span>
+          <div class="lg-what"><h3>Un libro sulla Cubomagia</h3><p class="lg-where">Pubblicazione</p></div>
+          <p class="lg-desc">La passione per l'illusionismo, messa su carta: effetti di magia con il cubo di Rubik e come coinvolgere il pubblico dal vivo.</p>
+          <span class="lg-tag">Passione</span>
+        </li>
+      </ol>
+    </section>
+
     <!-- METODO: sei passi, una linea a onda che si disegna mentre scorri -->
     <section id="metodo" class="method">
       <div class="method-head">
@@ -196,6 +254,7 @@
     <section id="contatti" class="contact">
       <div class="feature contact-card reveal">
         <div class="contact-deck" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="om-wrap om-contact" data-omino="contact" aria-hidden="true"><p class="om-bubble">Ciao!</p></div>
         <div class="contact-body">
           <p class="kicker">Contatti</p>
           <h2 class="contact-title">Hai un'idea o un processo da semplificare?</h2>
@@ -216,12 +275,10 @@
 
   <!-- PROVA: palette e font da confrontare dal vivo -->
   <div class="tryout" id="tryout">
-    <button type="button" class="tryout-toggle" id="tryout-toggle" aria-expanded="false" aria-controls="tryout-panel"><span class="tryout-dots" aria-hidden="true"><i></i><i></i><i></i></span>Prova colori e font</button>
+    <button type="button" class="tryout-toggle" id="tryout-toggle" aria-expanded="false" aria-controls="tryout-panel"><span class="tryout-dots" aria-hidden="true"><i></i><i></i><i></i></span>Prova i colori</button>
     <div class="tryout-panel" id="tryout-panel" hidden>
-      <p class="tryout-label">Palette</p>
+      <p class="tryout-label">Colori</p>
       <div class="tryout-row" id="tryout-pal"></div>
-      <p class="tryout-label">Font</p>
-      <div class="tryout-col" id="tryout-font"></div>
     </div>
   </div>
 
@@ -242,6 +299,6 @@
     <button class="lb-btn lb-next" data-lb="1" aria-label="Immagine successiva">→</button>
   </dialog>
 
-  <script src="app.js?v=50"></script>
+  <script src="app.js?v=52"></script>
 </body>
 </html>
