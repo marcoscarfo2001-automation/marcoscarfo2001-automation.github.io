@@ -295,6 +295,8 @@ p { text-wrap: pretty; }
 .magic-card { padding: var(--s4); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: var(--s4); align-items: center; }
 .magic-title { font-size: calc(var(--display-k) * clamp(38px, 5vw, 80px)); margin-bottom: var(--s3); max-width: 12em; }
 .magic-lede { color: var(--feature-muted); font-size: var(--t-l); line-height: 1.5; margin: 0 0 var(--s4); max-width: 34em; }
+.learned { list-style: none; margin: 0 0 var(--s4); padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 40em; }
+.learned li { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--feature-line); font-size: 16px; font-weight: 600; line-height: 1.3; }
 .book { padding-top: var(--s3); border-top: 1px solid var(--feature-line); max-width: 34em; }
 .book-k { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--feature-accent); }
 .book h3 { font-size: calc(var(--display-k) * clamp(24px, 2.2vw, 32px)); margin-bottom: 10px; }
@@ -311,7 +313,8 @@ p { text-wrap: pretty; }
 .face:nth-child(4) { transform: rotateY(-90deg) translateZ(calc(var(--c) / 2)); }
 .face:nth-child(5) { transform: rotateX(90deg) translateZ(calc(var(--c) / 2)); }
 .face:nth-child(6) { transform: rotateX(-90deg) translateZ(calc(var(--c) / 2)); }
-.face i { border-radius: 6px; background: var(--k); transition: background-color .3s; }
+.face i { border-radius: 6px; background-color: var(--k); background-image: linear-gradient(145deg, rgba(255,255,255,.45), rgba(255,255,255,0) 45%, rgba(0,0,0,.12)); transition: background-color .3s; }
+.magic-stage::after { content: ""; width: 60%; height: 18px; margin-top: -40px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.35), transparent); }
 .cube-hint { margin: 0; font-size: 15px; font-weight: 700; color: var(--feature-ink); min-height: 1.5em; text-align: center; }
 
 /* ---------- Il mazzo completo ---------- */
@@ -697,6 +700,7 @@ p { text-wrap: pretty; }
 }
 @media (max-width: 560px) {
   .magic-card { padding: var(--s4) var(--s2) var(--s3); border-radius: 22px; }
+  .learned { grid-template-columns: 1fr; }
   .side li { gap: 8px; }
   :root { --t-m: 17px; }
   .nav-brand span:last-child { display: none; }
