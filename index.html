@@ -1,121 +1,150 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-pal="cobalto" data-font="bricolage">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Marco Scarfò · Portfolio</title>
-  <meta name="description" content="Marco Scarfò, Software &amp; AI Developer. Software, automazioni e intelligenza artificiale, progettati partendo dalle persone.">
+  <meta name="description" content="Marco Scarfò, software e AI developer. Laureato in ICT, oggi alla magistrale in Intelligenza Artificiale: automazioni e software con l'AI, progettati partendo dalle persone.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:url" content="https://marcoscarfo2001-automation.github.io/">
   <meta property="og:title" content="Marco Scarfò · Portfolio">
-  <meta property="og:description" content="I progetti di Marco Scarfò, dalle automazioni in azienda alla tesi sulle privacy policy, raccolti come un album di figurine.">
+  <meta property="og:description" content="Lo sviluppatore che sta nel mezzo, tra la tecnologia e le persone. I progetti raccolti come un mazzo di figurine.">
   <meta property="og:image" content="https://marcoscarfo2001-automation.github.io/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="627">
   <meta property="og:image:alt" content="Marco Scarfò, software e AI developer">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#0e1020">
-  <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=40">
+  <meta name="theme-color" content="#1d3fd1">
+  <script>
+    // palette e font scelti nel pannello di prova (o passati nell'indirizzo, per le anteprime)
+    (function () {
+      var d = document.documentElement, q = new URLSearchParams(location.search), s = {};
+      try { s = JSON.parse(localStorage.getItem("ms-prova") || "{}"); } catch (e) {}
+      d.dataset.pal = q.get("p") || s.pal || d.dataset.pal || "cobalto";
+      d.dataset.font = q.get("f") || s.font || d.dataset.font || "bricolage";
+      d.classList.add("js");
+    })();
+  </script>
+  <link rel="stylesheet" href="fonts.css?v=50">
+  <link rel="stylesheet" href="style.css?v=50">
 </head>
 <body>
   <header class="nav">
-    <a href="#top" class="nav-brand" aria-label="Marco Scarfò, torna all'inizio"><span class="nav-mark" aria-hidden="true">MS</span><span>Marco Scarfò</span></a>
+    <a href="#top" class="nav-brand" aria-label="Marco Scarfò, torna all'inizio"><span class="mark" aria-hidden="true">MS</span><span>Marco Scarfò</span></a>
     <nav aria-label="Sezioni">
-      <a href="#figurine">Figurine</a>
-      <a href="#storia">Storia</a>
+      <a href="#mezzo">Nel mezzo</a>
+      <a href="#progetti">Progetti</a>
       <a href="#dataware">Dataware</a>
       <a href="#metodo">Metodo</a>
     </nav>
-    <a class="nav-cta" href="#contatti">Scrivimi</a>
+    <a class="btn btn-sm" href="#contatti">Scrivimi</a>
   </header>
 
   <main id="top">
-    <!-- APERTURA: il nome grande, e il mazzo sopra un disco arancio che esce dallo schermo -->
+    <!-- APERTURA: il nome grande a sinistra, il mazzo che si mescola a destra -->
     <section class="hero">
       <div class="hero-text">
-        <p class="hero-kicker reveal">Software e AI developer</p>
-        <h1 class="hero-name reveal"><span>Marco</span><span>Scarfò</span></h1>
-        <p class="hero-lede reveal">
+        <p class="kicker hero-in" style="--d:0">Software e AI developer</p>
+        <h1 class="hero-name" aria-label="Marco Scarfò"><span class="line">Marco</span><span class="line">Scarfò</span></h1>
+        <p class="hero-lede hero-in" style="--d:5">
           Laureato in ICT, oggi frequento la magistrale in Intelligenza Artificiale.
           In azienda costruisco automazioni e software che usano l'AI, partendo da come le persone lavorano davvero.
         </p>
-        <div class="hero-cta reveal">
-          <a class="btn" href="#figurine">Sfoglia le figurine</a>
-          <a class="link" href="#storia">La mia storia</a>
+        <div class="hero-cta hero-in" style="--d:6">
+          <a class="btn" href="#progetti">Guarda i progetti</a>
+          <a class="btn btn-ghost" href="#mezzo">Chi sono</a>
         </div>
       </div>
 
       <div class="hero-stage">
-        <div class="disc" aria-hidden="true"></div>
+        <div class="orbit" aria-hidden="true"><i></i></div>
         <div class="stack" id="stack" tabindex="0" role="region" aria-roledescription="mazzo di carte" aria-label="I miei progetti: usa le frecce per sfogliarli, invio per aprire"></div>
         <div class="stack-bar">
           <button type="button" class="round" id="stack-prev" aria-label="Carta precedente">←</button>
           <span class="stack-count" id="stack-count" aria-live="polite"></span>
           <button type="button" class="round" id="stack-next" aria-label="Carta successiva">→</button>
+          <span class="stack-timer" aria-hidden="true"><i id="stack-timer"></i></span>
+        </div>
+      </div>
+
+      <ul class="facts">
+        <li class="hero-in" style="--d:7"><span>Oggi</span><b>Magistrale in Intelligenza Artificiale</b></li>
+        <li class="hero-in" style="--d:8"><span>In azienda</span><b>Automazioni e software con l'AI</b></li>
+        <li class="hero-in" style="--d:9"><span>La tesi</span><button type="button" data-open="dataware">Dataware, il rischio nelle privacy policy</button></li>
+        <li class="hero-in" style="--d:10"><span>Hackathon</span><button type="button" data-open="playence">1° posto con Playence</button></li>
+      </ul>
+    </section>
+
+    <!-- NEL MEZZO: chi sono, il percorso ibrido e il ponte tra persone e tecnica -->
+    <section id="mezzo" class="middle">
+      <div class="middle-head">
+        <h2 class="sec-title reveal">Lo sviluppatore che sta <span class="hl">nel mezzo</span></h2>
+        <div class="middle-text reveal">
+          <p>La triennale in ICT è un percorso ibrido, in cui l'informatica si studia accanto a sociologia, diritto e comunicazione. Mi ha insegnato a capire le esigenze delle persone prima di scrivere una riga di codice.</p>
+          <p>Con la magistrale in Intelligenza Artificiale, al Dipartimento di Informatica, sto rafforzando la parte tecnica. L'obiettivo è guidare l'innovazione senza perdere di vista gli aspetti umani, etici e sociali.</p>
+        </div>
+      </div>
+
+      <div class="bridge reveal" id="bridge">
+        <svg class="bridge-lines" id="bridge-lines" aria-hidden="true"></svg>
+        <div class="side side-people">
+          <p class="side-from">Dalla triennale in ICT</p>
+          <h3>Le persone</h3>
+          <ul>
+            <li data-node>Sociologia</li>
+            <li data-node>Diritto e privacy</li>
+            <li data-node>Comunicazione</li>
+            <li data-node>Ascolto di chi lavora</li>
+          </ul>
+        </div>
+        <div class="core" id="bridge-core">
+          <div class="core-disc"><span>Io</span></div>
+          <p>In azienda traduco quello che serve a chi lavora in automazioni e software con l'AI.</p>
+        </div>
+        <div class="side side-tech">
+          <p class="side-from">Dalla magistrale e dal lavoro</p>
+          <h3>La tecnica</h3>
+          <ul>
+            <li data-node>n8n, API e webhook</li>
+            <li data-node>JavaScript, Python, SQL</li>
+            <li data-node>Modelli di OpenAI e Whisper</li>
+            <li data-node>RAG e machine learning</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <!-- FIGURINE: tutta la collezione -->
-    <section id="figurine" class="collection">
+    <!-- PROGETTI: il mazzo completo, le figurine si girano quando arrivi -->
+    <section id="progetti" class="collection">
       <div class="sec-head">
-        <h2 class="sec-title reveal">La collezione</h2>
+        <div>
+          <h2 class="sec-title reveal">Il mazzo completo</h2>
+          <p class="sec-sub reveal">La parte tecnica si vede qui. Quattro progetti dal lavoro in azienda e quattro dall'università: apri una figurina per vedere schermate, strumenti e il mio ruolo. Nei lavori in azienda, i nomi di clienti e sistemi sono omessi.</p>
+        </div>
         <div class="chips" id="filters" role="group" aria-label="Filtra i progetti">
           <button type="button" data-filter="all" aria-pressed="true">Tutte <sup></sup></button>
           <button type="button" data-filter="lavoro" aria-pressed="false">In azienda <sup></sup></button>
           <button type="button" data-filter="uni" aria-pressed="false">Università <sup></sup></button>
         </div>
       </div>
-      <p class="sec-sub">Ogni progetto è una figurina: aprila per vedere immagini, dettagli e il mio ruolo. Nei lavori per aziende, nomi di clienti e sistemi sono omessi.</p>
       <div class="album" id="album"></div>
-    </section>
-
-    <!-- STORIA: le tappe, con una linea che si riempie mentre scorri -->
-    <section id="storia" class="story">
-      <h2 class="sec-title reveal">La mia storia</h2>
-      <ol class="timeline" id="timeline">
-        <li class="reveal">
-          <span class="tl-dot" aria-hidden="true"></span>
-          <p class="tl-when">All'università</p>
-          <h3>Un percorso ibrido</h3>
-          <p>La triennale in ICT è un percorso in cui l'informatica si studia accanto a sociologia, diritto e comunicazione. Mi ha insegnato a progettare un sistema partendo dalle esigenze delle persone che lo&nbsp;useranno.</p>
-          <p class="tl-links"><button type="button" data-open="gufy">Gufy</button><button type="button" data-open="db">Streaming musicale</button><button type="button" data-open="playence">Playence, 1° posto</button></p>
-        </li>
-        <li class="reveal">
-          <span class="tl-dot" aria-hidden="true"></span>
-          <p class="tl-when">La tesi</p>
-          <h3>Dataware</h3>
-          <p>Un sistema che legge privacy policy e termini di servizio e spiega, criterio per criterio, cosa stai accettando. Più sotto lo puoi provare con una piattaforma vera.</p>
-          <p class="tl-links"><button type="button" data-open="dataware">Dataware</button></p>
-        </li>
-        <li class="reveal">
-          <span class="tl-dot" aria-hidden="true"></span>
-          <p class="tl-when">In azienda</p>
-          <h3>Automazioni e software per chi lavora ogni giorno</h3>
-          <p>Porto questo modo di lavorare nei processi di tutti i giorni, dalle ore dei tecnici in cantiere alle fatture. Il punto di partenza è sempre come si lavora oggi, per capire cosa si può semplificare.</p>
-          <p class="tl-links"><button type="button" data-open="agente">Agente Preventivi</button><button type="button" data-open="corsi">Corsi online automatici</button><button type="button" data-open="campo">Gestionale da campo</button><button type="button" data-open="proforma">Proforme automatiche</button></p>
-        </li>
-        <li class="reveal">
-          <span class="tl-dot" aria-hidden="true"></span>
-          <p class="tl-when">Oggi</p>
-          <h3>La magistrale in Intelligenza Artificiale</h3>
-          <p>Con la magistrale sto rafforzando la parte tecnica, per arrivare a guidare l'innovazione senza perdere di vista gli aspetti umani ed etici.</p>
-          <p class="tl-tools">n8n, API e webhook, JavaScript, Python, PHP, SQL, modelli di OpenAI, Whisper, RAG. Le interfacce nascono a carta e penna, poi in Figma.</p>
-        </li>
-      </ol>
     </section>
 
     <!-- DATAWARE: la tesi da provare -->
     <section id="dataware" class="thesis">
-      <div class="thesis-card reveal">
+      <div class="feature thesis-card reveal">
         <img class="thesis-mark" src="assets/dataware-logo.png" alt="" aria-hidden="true">
         <div class="thesis-intro">
           <p class="kicker">La tesi, da provare</p>
           <h2 class="thesis-title">Dataware</h2>
           <p>«Accetto i termini e le condizioni» è stata definita la bugia più grande di Internet. Ho letto a mano sessanta piattaforme e le ho valutate su dieci criteri presi dal GDPR. Il prototipo RAG, su dieci piattaforme mai viste, ha indovinato la classe di rischio in nove casi.</p>
-          <button type="button" class="btn btn-light" data-open="dataware">Apri la scheda della tesi</button>
+          <button type="button" class="btn btn-on-feature" data-open="dataware">Apri la scheda della tesi</button>
+          <ul class="thesis-nums" id="thesis-nums">
+            <li><b data-count="60">60</b><span>piattaforme lette e valutate a mano</span></li>
+            <li><b data-count="10">10</b><span>criteri presi dal GDPR</span></li>
+            <li><b data-count="9">9</b><span>classi di rischio indovinate su 10</span></li>
+          </ul>
         </div>
         <div class="scale-card">
           <p class="scale-title">Scegli una piattaforma</p>
@@ -144,55 +173,57 @@
       </div>
     </section>
 
-    <!-- METODO: sei passi in fila, con una linea arancio che li attraversa -->
+    <!-- METODO: sei passi, una linea a onda che si disegna mentre scorri -->
     <section id="metodo" class="method">
-      <div class="sec-head">
+      <div class="method-head">
         <h2 class="sec-title reveal">Il metodo</h2>
-        <p class="sec-sub">Gli stessi passaggi a ogni progetto, quasi sempre partendo da un foglio o da una lavagna.</p>
+        <p class="sec-sub reveal">Sei passaggi, gli stessi a ogni progetto. Quasi sempre si parte da un foglio o da una lavagna.</p>
       </div>
-      <ol class="steps" id="steps">
-          <li class="reveal">
-            <h3>Ascolto</h3>
-            <p>Il primo passo sono le persone che vivono il processo ogni giorno, per capire dove perdono tempo e cosa invece funziona già e va lasciato com'è.</p>
-          </li>
-          <li class="reveal">
-            <h3>Dati ed etica</h3>
-            <p>Prima di muovere un dato mi chiedo da dove arriva, chi potrà vederlo e quanto a lungo resterà.</p>
-          </li>
-          <li class="reveal">
-            <h3>Carta e lavagna</h3>
-            <p>Sul foglio metto in fila chi è coinvolto, le eccezioni e i casi limite. Scelgo lo strumento solo quando il problema è chiaro.</p>
-          </li>
-          <li class="reveal">
-            <h3>Flusso</h3>
-            <p>Il percorso dei dati diventa un disegno, per capire dove entrano, dove qualcosa può andare storto e cosa deve succedere in quel caso.</p>
-          </li>
-          <li class="reveal">
-            <h3>Costruzione</h3>
-            <p>Codice e workflow arrivano solo a questo punto, con l'intelligenza artificiale dove porta un vantaggio reale e un controllo costante sui risultati.</p>
-          </li>
-          <li class="reveal">
-            <h3>Documentazione</h3>
-            <p>Alla fine restano una relazione tecnica e, quando serve, una guida d'uso, così chi arriva dopo può capire il sistema e mantenerlo.</p>
-          </li>
-      </ol>
+      <div class="method-track" id="method-track">
+        <svg class="method-svg" id="method-svg" aria-hidden="true"><path class="m-base"/><path class="m-draw"/><circle class="m-head" r="7"/></svg>
+        <ol class="steps" id="steps">
+          <li><span class="step-dot">1</span><div><h3>Ascolto</h3><p>Il primo passo sono le persone che vivono il processo ogni giorno, per capire dove perdono tempo e cosa invece funziona già e va lasciato com'è.</p></div></li>
+          <li><span class="step-dot">2</span><div><h3>Dati ed etica</h3><p>Prima di muovere un dato mi chiedo da dove arriva, chi potrà vederlo e quanto a lungo resterà.</p></div></li>
+          <li><span class="step-dot">3</span><div><h3>Carta e lavagna</h3><p>Sul foglio metto in fila chi è coinvolto, le eccezioni e i casi limite. Scelgo lo strumento solo quando il problema è chiaro.</p></div></li>
+          <li><span class="step-dot">4</span><div><h3>Flusso</h3><p>Il percorso dei dati diventa un disegno, per capire dove entrano, dove qualcosa può andare storto e cosa deve succedere in quel caso.</p></div></li>
+          <li><span class="step-dot">5</span><div><h3>Costruzione</h3><p>Codice e workflow arrivano solo a questo punto, con l'intelligenza artificiale dove porta un vantaggio reale e un controllo costante sui risultati.</p></div></li>
+          <li><span class="step-dot">6</span><div><h3>Documentazione</h3><p>Alla fine restano una relazione tecnica e, quando serve, una guida d'uso, così chi arriva dopo può capire il sistema e mantenerlo.</p></div></li>
+        </ol>
+      </div>
     </section>
 
     <!-- CONTATTI -->
     <section id="contatti" class="contact">
-      <h2 class="contact-title reveal">Hai un'idea o un processo da semplificare?</h2>
-      <div class="mail reveal">
-        <a href="mailto:marcoscarfo2001@gmail.com" class="mail-link">marcoscarfo2001@gmail.com</a>
-        <button type="button" class="mail-copy" id="copy-mail" data-mail="marcoscarfo2001@gmail.com">Copia</button>
-      </div>
-      <div class="contact-links">
-        <a href="https://www.linkedin.com/in/marco-scarfo-work/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/marcoscarfo2001-automation" target="_blank" rel="noopener">GitHub</a>
+      <div class="feature contact-card reveal">
+        <div class="contact-deck" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="contact-body">
+          <p class="kicker">Contatti</p>
+          <h2 class="contact-title">Hai un'idea o un processo da semplificare?</h2>
+          <div class="mail">
+            <a href="mailto:marcoscarfo2001@gmail.com" class="mail-link">marcoscarfo2001@gmail.com</a>
+            <button type="button" class="btn btn-on-feature" id="copy-mail" data-mail="marcoscarfo2001@gmail.com">Copia l'indirizzo</button>
+          </div>
+          <div class="contact-links">
+            <a href="https://www.linkedin.com/in/marco-scarfo-work/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <a href="https://github.com/marcoscarfo2001-automation" target="_blank" rel="noopener">GitHub ↗</a>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer"><span>© 2026 Marco Scarfò</span><a href="#top">Torna su</a></footer>
+  <footer class="footer"><span>© 2026 Marco Scarfò</span><a href="#top">Torna su ↑</a></footer>
+
+  <!-- PROVA: palette e font da confrontare dal vivo -->
+  <div class="tryout" id="tryout">
+    <button type="button" class="tryout-toggle" id="tryout-toggle" aria-expanded="false" aria-controls="tryout-panel"><span class="tryout-dots" aria-hidden="true"><i></i><i></i><i></i></span>Prova colori e font</button>
+    <div class="tryout-panel" id="tryout-panel" hidden>
+      <p class="tryout-label">Palette</p>
+      <div class="tryout-row" id="tryout-pal"></div>
+      <p class="tryout-label">Font</p>
+      <div class="tryout-col" id="tryout-font"></div>
+    </div>
+  </div>
 
   <!-- DETTAGLIO PROGETTO -->
   <dialog class="modal" id="modal" aria-labelledby="modal-title">
@@ -211,6 +242,6 @@
     <button class="lb-btn lb-next" data-lb="1" aria-label="Immagine successiva">→</button>
   </dialog>
 
-  <script src="app.js?v=40"></script>
+  <script src="app.js?v=50"></script>
 </body>
 </html>

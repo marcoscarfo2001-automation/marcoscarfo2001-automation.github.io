@@ -12,7 +12,6 @@ const projects = [
     foot: "In azienda, 2026",
     hook: "Il tecnico manda un vocale su WhatsApp e riceve il preventivo in PDF, senza aprire il gestionale.",
     cover: "chat",
-    tint: "#2448b8",
     tags: ["n8n", "GPT-4.1", "Whisper", "WhatsApp API", "ERP API"],
     story: [
       "I tecnici descrivono il lavoro con un vocale o un messaggio su WhatsApp. L'agente capisce cosa serve, riconosce il cliente, crea l'offerta nel gestionale e rimanda il preventivo in chat come PDF.",
@@ -36,7 +35,6 @@ const projects = [
     foot: "In azienda, 2026",
     hook: "Quando un'azienda compra un corso online, codici di accesso e attestato arrivano senza che nessuno li prepari a mano.",
     cover: "flow",
-    tint: "#3d5fd4",
     tags: ["n8n", "Shopify", "API e-learning", "Outlook", "Data Tables"],
     story: [
       "Appena un ordine viene pagato sull'e-commerce, l'azienda cliente nasce sulla piattaforma e-learning con i suoi codici di attivazione. A intervalli regolari un secondo processo cerca i corsi conclusi, emette gli attestati e li invia.",
@@ -59,7 +57,6 @@ const projects = [
     foot: "In azienda, 2026",
     hook: "Un'app per i tecnici di un'azienda di impianti, che dal cantiere timbrano e fanno firmare il foglio di lavoro.",
     cover: "screens",
-    tint: "#1b3487",
     tags: ["React", "Express", "PostgreSQL", "PWA", "Replit Agent"],
     story: [
       "Un'app da installare sul telefono. Il manager pianifica i turni, i tecnici timbrano con la verifica della posizione e compilano il foglio di lavoro dal cantiere, con foto e dettatura vocale. Alla fine il cliente firma e il PDF è pronto.",
@@ -88,7 +85,6 @@ const projects = [
     foot: "In azienda, 2026",
     hook: "Le proforme si preparano da sole dai lavori da fatturare, con l'AI che legge i dati delle offerte in PDF.",
     cover: "invoice",
-    tint: "#2f4fb8",
     tags: ["n8n", "OpenAI", "Fatture in Cloud", "ERP API"],
     story: [
       "Il workflow trova nel gestionale i lavori pronti da fatturare e recupera il cliente. Un modello di AI legge i dati dell'offerta in PDF, poi la proforma nasce nel software di fatturazione già assegnata al centro di ricavo giusto.",
@@ -110,7 +106,6 @@ const projects = [
     foot: "Università, da solo",
     hook: "La mia tesi. Un sistema che legge le privacy policy e spiega, criterio per criterio, quanto rischi accettandole.",
     cover: "risk",
-    tint: "#2448b8",
     rare: true,
     tags: ["Machine Learning", "RAG", "NLP", "GDPR", "Python"],
     story: [
@@ -139,7 +134,6 @@ const projects = [
     title: "Playence",
     hook: "Una piattaforma per allenarsi con un campione, con l'AI che dopo la sessione analizza i dati. Ha vinto l'hackathon.",
     cover: "phones",
-    tint: "#4a6ad8",
     rare: true,
     badge: "1° posto",
     tags: ["Angular", "ASP.NET Core", "SQL Server", "n8n", "Wearable"],
@@ -167,7 +161,6 @@ const projects = [
     foot: "Università, in coppia",
     hook: "Un'app per dormire in treno, con un gufo che ti sveglia poco prima della tua fermata.",
     cover: "gufy",
-    tint: "#5671d0",
     tags: ["UX research", "Personas", "Storyboard", "Figma"],
     story: [
       "Un gufo veglia sul viaggiatore e lo sveglia al momento giusto, anche tramite un auricolare dedicato. Il progetto, fatto in coppia, segue tutta la progettazione centrata sull'utente, dal questionario al prototipo interattivo su Figma.",
@@ -195,7 +188,6 @@ const projects = [
     foot: "Università, da solo",
     hook: "Un piccolo Spotify fatto da zero, dal database alle analisi di cosa si ascolta per età e mese.",
     cover: "schema",
-    tint: "#3b4a7d",
     tags: ["SQL", "Data Warehouse", "OLAP", "Clustering"],
     story: [
       "Il database di una piattaforma di streaming, progettato da zero passando per modello concettuale, ristrutturazione e modello logico.",
@@ -383,20 +375,23 @@ const covers = {
 // ---------- Figurine ----------
 const pad2 = (n) => String(n).padStart(2, "0");
 const numberOf = (p) => pad2(projects.indexOf(p) + 1);
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function cardHTML(p, i) {
+function cardHTML(p, i, back = false) {
   return `
-  <button type="button" class="card${p.rare ? " is-rare" : ""}" data-id="${p.id}" data-index="${i}"
-    style="--tint:${p.tint};--i:${i}" aria-label="${p.title}: apri il progetto">
-    <span class="card-inner">
-      <span class="card-top"><span class="card-no">${numberOf(p)}</span><span class="card-kind">${p.kind}</span></span>
-      <span class="card-media">${covers[p.cover]()}${p.badge ? `<span class="seal">${p.badge}</span>` : ""}</span>
-      <span class="card-body">
-        <span class="card-title">${p.title}</span>
-        <span class="card-hook">${p.hook}</span>
-        <span class="card-stack">${p.tags.slice(0, 3).join(", ")}</span>
-        <span class="card-foot"><span>${p.foot || p.year}</span><span class="card-open">Apri</span></span>
+  <button type="button" class="card${p.rare ? " is-rare" : ""}" data-id="${p.id}" data-index="${i}" aria-label="${p.title}: apri il progetto">
+    <span class="card-flip">
+      <span class="card-inner">
+        <span class="card-top"><span class="card-no">${numberOf(p)}</span><span class="card-kind">${p.kind}</span></span>
+        <span class="card-media">${covers[p.cover]()}${p.badge ? `<span class="seal">${p.badge}</span>` : ""}</span>
+        <span class="card-body">
+          <span class="card-title">${p.title}</span>
+          <span class="card-hook">${p.hook}</span>
+          <span class="card-stack">${p.tags.slice(0, 3).join(", ")}</span>
+          <span class="card-foot"><span>${p.foot || p.year}</span><span class="card-open">Apri</span></span>
+        </span>
       </span>
+      ${back ? `<span class="card-back" aria-hidden="true"><b>MS</b></span>` : ""}
     </span>
   </button>`;
 }
@@ -408,7 +403,7 @@ const coverFit = new ResizeObserver((entries) => {
 const fitCovers = (root) => root.querySelectorAll(".card-media").forEach((m) => coverFit.observe(m));
 
 // Inclinazione e luce che seguono il puntatore
-const canTilt = matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches;
+const canTilt = matchMedia("(hover: hover)").matches && !reduceMotion;
 document.addEventListener("pointermove", (e) => {
   const inner = e.target.closest?.(".card-inner");
   if (!inner || !canTilt) return;
@@ -424,10 +419,18 @@ document.addEventListener("pointerout", (e) => {
   if (inner && !inner.contains(e.relatedTarget)) { inner.style.removeProperty("--rx"); inner.style.removeProperty("--ry"); }
 });
 
-// ---------- Apertura: il mazzo ----------
+// ---------- Apertura: il nome lettera per lettera ----------
+document.querySelectorAll(".hero-name .line").forEach((line, li) => {
+  const offset = li * 5;
+  line.innerHTML = [...line.textContent].map((c, i) => `<span class="ch" style="--i:${i + offset}" aria-hidden="true">${c}</span>`).join("");
+});
+
+// ---------- Apertura: il mazzo che si mescola da solo ----------
 // la carta davanti, due dietro un poco ruotate; quella appena passata vola via a sinistra
 const stack = document.getElementById("stack");
 const stackCount = document.getElementById("stack-count");
+const stackTimer = document.getElementById("stack-timer");
+const AUTO_MS = 4200;
 let front = 0;
 stack.innerHTML = projects.map((p, i) => cardHTML(p, i)).join("");
 fitCovers(stack);
@@ -437,10 +440,10 @@ function layoutStack() {
     const o = (i - front + n) % n;
     let t, op = 1;
     if (o === 0) t = "translate(0, 0) rotate(-2deg)";
-    else if (o === 1) t = "translate(26px, -14px) rotate(4deg) scale(.96)";
-    else if (o === 2) t = "translate(48px, -26px) rotate(9deg) scale(.92)";
-    else if (o === n - 1) { t = "translate(-130%, 40px) rotate(-22deg)"; op = 0; }
-    else { t = "translate(48px, -26px) rotate(9deg) scale(.9)"; op = 0; }
+    else if (o === 1) t = "translate(7%, -3%) rotate(4deg) scale(.96)";
+    else if (o === 2) t = "translate(13%, -5.5%) rotate(9deg) scale(.92)";
+    else if (o === n - 1) { t = "translate(-120%, 6%) rotate(-22deg)"; op = 0; }
+    else { t = "translate(13%, -5.5%) rotate(9deg) scale(.9)"; op = 0; }
     c.style.transform = t;
     c.style.opacity = op;
     c.style.zIndex = n - o;
@@ -450,12 +453,30 @@ function layoutStack() {
   });
   stackCount.textContent = `${pad2(front + 1)} / ${pad2(n)}`;
 }
-function goTo(i) { const n = stack.children.length; front = (i + n) % n; layoutStack(); }
-document.getElementById("stack-prev").addEventListener("click", () => goTo(front - 1));
-document.getElementById("stack-next").addEventListener("click", () => goTo(front + 1));
+function goTo(i) { const n = stack.children.length; front = (i + n) % n; layoutStack(); restartAuto(); }
+
+// avanza da solo finché il mazzo è in vista e nessuno ci sta sopra col puntatore
+let autoId = null, stackVisible = false, stackHover = false, userTouched = false;
+function restartAuto() {
+  clearTimeout(autoId);
+  stackTimer.classList.remove("run");
+  if (reduceMotion || !stackVisible || stackHover || userTouched || document.hidden) return;
+  void stackTimer.offsetWidth;
+  stackTimer.style.setProperty("--dur", AUTO_MS + "ms");
+  stackTimer.classList.add("run");
+  autoId = setTimeout(() => goTo(front + 1), AUTO_MS);
+}
+new IntersectionObserver(([en]) => { stackVisible = en.isIntersecting; restartAuto(); }, { threshold: 0.4 }).observe(stack);
+stack.addEventListener("pointerenter", () => { stackHover = true; restartAuto(); });
+stack.addEventListener("pointerleave", () => { stackHover = false; restartAuto(); });
+document.addEventListener("visibilitychange", restartAuto);
+const stopAuto = () => { userTouched = true; restartAuto(); };
+
+document.getElementById("stack-prev").addEventListener("click", () => { userTouched = true; goTo(front - 1); });
+document.getElementById("stack-next").addEventListener("click", () => { userTouched = true; goTo(front + 1); });
 stack.addEventListener("keydown", (e) => {
-  if (e.key === "ArrowLeft") { e.preventDefault(); goTo(front - 1); }
-  if (e.key === "ArrowRight") { e.preventDefault(); goTo(front + 1); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); userTouched = true; goTo(front - 1); }
+  if (e.key === "ArrowRight") { e.preventDefault(); userTouched = true; goTo(front + 1); }
   if (e.key === "Enter") { e.preventDefault(); openProject(projects[front].id); }
 });
 // trascina la carta: oltre una certa distanza passa alla successiva o alla precedente
@@ -471,12 +492,22 @@ window.addEventListener("pointerup", (e) => {
   if (!drag) return;
   const dx = e.clientX - drag.x;
   drag = null;
-  if (dx < -70) goTo(front + 1); else if (dx > 70) goTo(front - 1); else layoutStack();
+  if (dx < -70) { stopAuto(); goTo(front + 1); } else if (dx > 70) { stopAuto(); goTo(front - 1); } else layoutStack();
 });
 window.addEventListener("pointercancel", () => { drag = null; layoutStack(); });
-layoutStack();
 
-// ---------- La collezione: tutte le figurine, con i filtri ----------
+// all'apertura le carte arrivano dal basso, una alla volta
+layoutStack();
+if (!reduceMotion) {
+  [...stack.children].forEach((c, i) => { c.style.transitionDelay = `${600 + (stack.children.length - 1 - i) * 70}ms`; });
+  stack.classList.add("is-dealing");
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    stack.classList.remove("is-dealing");
+    setTimeout(() => [...stack.children].forEach((c) => { c.style.transitionDelay = ""; }), 1800);
+  }));
+}
+
+// ---------- Il mazzo completo: le figurine si girano quando arrivi ----------
 const album = document.getElementById("album");
 const filtersEl = document.getElementById("filters");
 let filter = "all";
@@ -484,40 +515,126 @@ filtersEl.querySelectorAll("button").forEach((b) => {
   const f = b.dataset.filter;
   b.querySelector("sup").textContent = f === "all" ? projects.length : projects.filter((p) => p.group === f).length;
 });
-function renderAlbum() {
+const flipIO = new IntersectionObserver((entries) => {
+  entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    const cards = [...album.querySelectorAll(".card.is-back")];
+    cards.forEach((c, k) => setTimeout(() => c.classList.remove("is-back"), k * 110));
+    flipIO.disconnect();
+  });
+}, { threshold: 0.15 });
+function renderAlbum(flip) {
   const list = filter === "all" ? projects : projects.filter((p) => p.group === filter);
-  album.innerHTML = list.map((p, i) => cardHTML(p, i)).join("");
+  album.innerHTML = list.map((p, i) => cardHTML(p, i, true)).join("");
   fitCovers(album);
   glueLastWord(album);
+  if (!reduceMotion) {
+    album.querySelectorAll(".card").forEach((c) => c.classList.add("is-back"));
+    if (flip === "now") requestAnimationFrame(() => album.querySelectorAll(".card").forEach((c, k) => setTimeout(() => c.classList.remove("is-back"), 60 + k * 90)));
+    else { flipIO.observe(album); setTimeout(() => album.querySelectorAll(".card.is-back").forEach((c) => c.classList.remove("is-back")), 12000); }
+  }
 }
 filtersEl.addEventListener("click", (e) => {
   const b = e.target.closest("button");
   if (!b || b.dataset.filter === filter) return;
   filter = b.dataset.filter;
   filtersEl.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b));
-  renderAlbum();
+  renderAlbum("now");
 });
 renderAlbum();
 
-// ---------- La mia storia: la linea si riempie mentre scorri ----------
-const timeline = document.getElementById("timeline");
-const tlItems = [...timeline.children];
-function fillTimeline() {
-  const r = timeline.getBoundingClientRect(), mid = innerHeight * 0.6;
-  const k = Math.max(0, Math.min(1, (mid - r.top) / r.height));
-  timeline.style.setProperty("--fill", k.toFixed(3));
-  tlItems.forEach((li) => li.classList.toggle("is-lit", li.getBoundingClientRect().top < mid));
+// ---------- Nel mezzo: le linee che collegano persone, io e tecnica ----------
+const bridge = document.getElementById("bridge");
+const bridgeSvg = document.getElementById("bridge-lines");
+const core = document.getElementById("bridge-core").querySelector(".core-disc");
+const NS = "http://www.w3.org/2000/svg";
+function drawBridge() {
+  bridgeSvg.innerHTML = "";
+  if (getComputedStyle(bridgeSvg).display === "none") return;
+  const b = bridge.getBoundingClientRect(), c = core.getBoundingClientRect();
+  const cx = c.left + c.width / 2 - b.left, cy = c.top + c.height / 2 - b.top, rad = c.width / 2;
+  bridgeSvg.setAttribute("viewBox", `0 0 ${b.width} ${b.height}`);
+  bridge.querySelectorAll("[data-node]").forEach((li, k) => {
+    const r = li.getBoundingClientRect();
+    const left = li.closest(".side-people") !== null;
+    const x0 = left ? r.right - b.left : r.left - b.left, y0 = r.top + r.height / 2 - b.top;
+    const x1 = left ? cx - rad : cx + rad, y1 = cy + (y0 - cy) * 0.18;
+    const mx = (x0 + x1) / 2;
+    // le persone portano verso di me, io porto verso la tecnica
+    const d = left ? `M ${x0} ${y0} C ${mx} ${y0}, ${mx} ${y1}, ${x1} ${y1}` : `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y0}, ${x0} ${y0}`;
+    ["base", "pulse"].forEach((cls) => {
+      const p = document.createElementNS(NS, "path");
+      p.setAttribute("d", d);
+      p.setAttribute("class", cls);
+      bridgeSvg.appendChild(p);
+      const len = p.getTotalLength();
+      p.style.setProperty("--len", len);
+      p.style.setProperty("--delay", `${(left ? 0 : 0.6) + (k % 4) * 0.18}s`);
+      if (cls === "pulse") p.style.strokeDasharray = `${Math.min(40, len / 4)} ${len * 2}`;
+    });
+  });
 }
-addEventListener("scroll", fillTimeline, { passive: true });
-addEventListener("resize", fillTimeline);
-fillTimeline();
+// passando su una voce, la sua linea si accende
+bridge.addEventListener("pointerover", (e) => {
+  const li = e.target.closest("[data-node]");
+  const nodes = [...bridge.querySelectorAll("[data-node]")];
+  const paths = [...bridgeSvg.querySelectorAll("path.base")];
+  paths.forEach((p, k) => { p.style.stroke = li && nodes[k] === li ? "var(--feature-accent)" : ""; });
+});
+addEventListener("resize", () => requestAnimationFrame(drawBridge));
+document.fonts?.ready.then(drawBridge);
+drawBridge();
 
-// ---------- Metodo: la linea attraversa i passi quando entri ----------
-const steps = document.getElementById("steps");
-[...steps.children].forEach((li, i) => li.style.setProperty("--i", i));
-new IntersectionObserver((entries, obs) => {
-  if (entries[0].isIntersecting) { steps.classList.add("is-run"); obs.disconnect(); }
-}, { threshold: 0.4 }).observe(steps);
+// ---------- Metodo: l'onda si disegna mentre scorri ----------
+const track = document.getElementById("method-track");
+const msvg = document.getElementById("method-svg");
+const mBase = msvg.querySelector(".m-base"), mDraw = msvg.querySelector(".m-draw"), mHead = msvg.querySelector(".m-head");
+const stepItems = [...document.querySelectorAll("#steps li")];
+let mLen = 0, mStops = [];
+function curveThrough(pts) {
+  let d = `M ${pts[0].x} ${pts[0].y}`;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], dx = b.x - a.x, dy = b.y - a.y;
+    if (Math.abs(dx) >= Math.abs(dy)) d += ` C ${a.x + dx / 2} ${a.y}, ${a.x + dx / 2} ${b.y}, ${b.x} ${b.y}`;
+    else d += ` C ${a.x} ${a.y + dy / 2}, ${b.x} ${a.y + dy / 2}, ${b.x} ${b.y}`;
+  }
+  return d;
+}
+function buildMethod() {
+  const t = track.getBoundingClientRect();
+  msvg.setAttribute("viewBox", `0 0 ${t.width} ${t.height}`);
+  const pts = stepItems.map((li) => {
+    const r = li.querySelector(".step-dot").getBoundingClientRect();
+    return { x: r.left + r.width / 2 - t.left, y: r.top + r.height / 2 - t.top };
+  });
+  const d = curveThrough(pts);
+  mBase.setAttribute("d", d);
+  mDraw.setAttribute("d", d);
+  mLen = mDraw.getTotalLength();
+  mDraw.style.strokeDasharray = `${mLen} ${mLen}`;
+  // a che lunghezza della linea si trova ogni passo
+  const probe = document.createElementNS(NS, "path");
+  mStops = pts.map((_, i) => { if (i === 0) return 0; probe.setAttribute("d", curveThrough(pts.slice(0, i + 1))); return probe.getTotalLength(); });
+  updateMethod();
+}
+function updateMethod() {
+  const r = track.getBoundingClientRect();
+  const k = reduceMotion ? 1 : Math.max(0, Math.min(1, (innerHeight * 0.72 - r.top) / (r.height * 0.85)));
+  const drawn = mLen * k;
+  mDraw.style.strokeDashoffset = mLen - drawn;
+  const p = mDraw.getPointAtLength(Math.max(0.01, drawn));
+  mHead.setAttribute("cx", p.x); mHead.setAttribute("cy", p.y);
+  mHead.style.opacity = k > 0 && k < 1 ? 1 : 0;
+  stepItems.forEach((li, i) => li.classList.toggle("is-lit", drawn >= mStops[i] - 2));
+}
+addEventListener("scroll", updateMethod, { passive: true });
+addEventListener("resize", () => requestAnimationFrame(buildMethod));
+document.fonts?.ready.then(buildMethod);
+buildMethod();
+
+// ---------- Menu: bordo quando scorri ----------
+const nav = document.querySelector(".nav");
+addEventListener("scroll", () => nav.classList.toggle("is-scrolled", scrollY > 8), { passive: true });
 
 // ---------- Contatti: copia l'indirizzo ----------
 const copyBtn = document.getElementById("copy-mail");
@@ -525,7 +642,7 @@ copyBtn.addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(copyBtn.dataset.mail); copyBtn.textContent = "Copiato"; }
   catch { copyBtn.textContent = "Seleziona e copia"; }
   copyBtn.classList.add("is-done");
-  setTimeout(() => { copyBtn.textContent = "Copia"; copyBtn.classList.remove("is-done"); }, 2200);
+  setTimeout(() => { copyBtn.textContent = "Copia l'indirizzo"; copyBtn.classList.remove("is-done"); }, 2200);
 });
 
 // ---------- Modale di dettaglio ----------
@@ -534,7 +651,6 @@ const body = document.getElementById("modal-body");
 
 function openProject(id) {
   const p = projects.find((x) => x.id === id);
-  body.style.setProperty("--tint", p.tint);
   body.innerHTML = `
     <p class="m-meta"><span class="m-no">${numberOf(p)}</span> ${p.kind}, ${p.foot || p.year}</p>
     <h2 class="m-title" id="modal-title">${p.title}</h2>
@@ -634,6 +750,7 @@ lightbox.addEventListener("keydown", (e) => {
   if (e.key === "ArrowLeft") showImage(lbIndex - 1);
 });
 
+
 // ---------- Menu: segna la sezione che stai leggendo ----------
 const navLinks = [...document.querySelectorAll(".nav nav a")];
 const spy = new IntersectionObserver((entries) => {
@@ -644,5 +761,48 @@ const spy = new IntersectionObserver((entries) => {
 }, { rootMargin: "-40% 0px -55% 0px" });
 document.querySelectorAll("main section[id]").forEach((s) => spy.observe(s));
 
+// ---------- Pannello di prova: palette e font ----------
+const PALETTES = [
+  ["cobalto", "Cobalto", "#1d3fd1", "#ffffff"],
+  ["notte", "Notte", "#091030", "#6fa8ff"],
+  ["petrolio", "Petrolio", "#062a3c", "#62d6e2"],
+  ["ghiaccio", "Ghiaccio", "#e6eeff", "#1f45ff"],
+  ["inchiostro", "Inchiostro", "#f4f5f2", "#101a3c"],
+];
+const FONTS = [
+  ["bricolage", "Bricolage Grotesque", "con Hanken Grotesk", '"Bricolage Grotesque"', 700, "normal"],
+  ["schibsted", "Schibsted Grotesk", "un solo font", '"Schibsted Grotesk"', 800, "normal"],
+  ["familjen", "Familjen Grotesk", "con Onest", '"Familjen Grotesk"', 700, "normal"],
+  ["newsreader", "Newsreader", "con IBM Plex", "Newsreader", 500, "normal"],
+  ["instrument", "Instrument Serif", "con Inter, come all'inizio", '"Instrument Serif"', 400, "italic"],
+];
+const root = document.documentElement;
+const palEl = document.getElementById("tryout-pal"), fontEl = document.getElementById("tryout-font");
+palEl.innerHTML = PALETTES.map(([id, name, bg, a]) => `<button type="button" data-pal="${id}" aria-pressed="false"><span class="sw" style="background:${bg};--a:${a}"></span>${name}</button>`).join("");
+fontEl.innerHTML = FONTS.map(([id, name, note, fam, w, st]) => `<button type="button" data-font="${id}" aria-pressed="false"><b style="font-family:${fam};font-weight:${w};font-style:${st}">${name}</b><small>${note}</small></button>`).join("");
+function syncTryout() {
+  palEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.pal === root.dataset.pal));
+  fontEl.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.font === root.dataset.font));
+  try { localStorage.setItem("ms-prova", JSON.stringify({ pal: root.dataset.pal, font: root.dataset.font })); } catch (e) {}
+}
+function relayout() { setTimeout(() => { drawBridge(); buildMethod(); }, 60); document.fonts?.ready.then(() => { drawBridge(); buildMethod(); }); }
+palEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; root.dataset.pal = b.dataset.pal; syncTryout(); });
+fontEl.addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; root.dataset.font = b.dataset.font; syncTryout(); relayout(); });
+const tryToggle = document.getElementById("tryout-toggle"), tryPanel = document.getElementById("tryout-panel");
+tryToggle.addEventListener("click", () => {
+  const open = tryPanel.hidden;
+  tryPanel.hidden = !open;
+  tryToggle.setAttribute("aria-expanded", open);
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !tryPanel.hidden) { tryPanel.hidden = true; tryToggle.setAttribute("aria-expanded", "false"); } });
+syncTryout();
+
 glueLastWord();
 observeReveal();
+
+// i numeri della tesi contano da zero quando entrano in vista
+new IntersectionObserver((entries, obs) => {
+  if (!entries[0].isIntersecting || reduceMotion) return;
+  document.querySelectorAll("#thesis-nums [data-count]").forEach((el) => animateNumber(el, 0, +el.dataset.count, 1200));
+  obs.disconnect();
+}, { threshold: 0.6 }).observe(document.getElementById("thesis-nums"));
