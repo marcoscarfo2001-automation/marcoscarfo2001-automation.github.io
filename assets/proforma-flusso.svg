@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" width="1120" height="760">
+<style>
+.t{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;font-weight:700;fill:#e9ecf3;text-anchor:middle;dominant-baseline:central;letter-spacing:.02em}
+.s{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;fill:#97a0b4;text-anchor:middle;dominant-baseline:central}
+.eb{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;letter-spacing:.2em;fill:#7d97ff}
+.cap{font-family:system-ui,-apple-system,sans-serif;font-size:16px;fill:#97a0b4}
+.n{font-family:ui-monospace,monospace;font-size:10px;fill:#7d97ff;dominant-baseline:central}
+.lbl{font-family:ui-monospace,monospace;font-size:11px;fill:#97a0b4;dominant-baseline:central}
+.w{fill:none;stroke:rgba(233,236,243,.42);stroke-width:1.5;stroke-linejoin:round}
+.w.d{stroke:#7d97ff;stroke-opacity:.8;stroke-dasharray:5 5}
+.b{fill:#1a2247;stroke:rgba(233,236,243,.18);stroke-width:1.2}
+.b.k{fill:#2a3c8f;stroke:#7d97ff}
+.b.q{fill:#1a2247;stroke:#7d97ff;stroke-dasharray:4 3}
+</style>
+<defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#e9ecf3" fill-opacity=".8"/></marker><marker id="ad" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#7d97ff"/></marker></defs>
+<rect width="1120" height="760" rx="18" fill="#10162f"/>
+<text class="eb" x="40" y="54">RAMO LAVORI</text><text class="cap" x="40" y="80">Dal gestionale al cliente giusto</text>
+<rect class="b" x="20.0" y="147.0" width="140" height="66" rx="10"/>
+<text class="n" x="30.0" y="159.0">1</text>
+<text class="t" x="90" y="174">AVVIO</text><text class="s" x="90" y="194">programmato</text>
+<rect class="b" x="177.0" y="147.0" width="140" height="66" rx="10"/>
+<text class="n" x="187.0" y="159.0">2</text>
+<text class="t" x="247" y="174">LEGGI LAVORI</text><text class="s" x="247" y="194">da fatturare</text>
+<path class="w" d="M160.0 180 L175.0 180" marker-end="url(#a)"/>
+<rect class="b" x="334.0" y="147.0" width="140" height="66" rx="10"/>
+<text class="n" x="344.0" y="159.0">3</text>
+<text class="t" x="404" y="174">SPACCHETTA</text><text class="s" x="404" y="194">un lavoro alla volta</text>
+<path class="w" d="M317.0 180 L332.0 180" marker-end="url(#a)"/>
+<rect class="b q" x="491.0" y="147.0" width="140" height="66" rx="10"/>
+<text class="n" x="501.0" y="159.0">4</text>
+<text class="t" x="561" y="174">GIÀ FATTURATO?</text><text class="s" x="561" y="194">sul registro</text>
+<path class="w" d="M474.0 180 L489.0 180" marker-end="url(#a)"/>
+<rect class="b" x="648.0" y="147.0" width="140" height="66" rx="10"/>
+<text class="n" x="658.0" y="159.0">5</text>
+<text class="t" x="718" y="174">NORMALIZZA</text><text class="s" x="718" y="194">P.IVA e CF</text>
+<path class="w" d="M631.0 180 L646.0 180" marker-end="url(#a)"/>
+<rect class="b" x="805.0" y="147.0" width="140" height="66" rx="10"/>
+<text class="n" x="815.0" y="159.0">6</text>
+<text class="t" x="875" y="174">CERCA CLIENTE</text><text class="s" x="875" y="194">in fatturazione</text>
+<path class="w" d="M788.0 180 L803.0 180" marker-end="url(#a)"/>
+<rect class="b" x="962.0" y="147.0" width="140" height="66" rx="10"/>
+<text class="n" x="972.0" y="159.0">7</text>
+<text class="t" x="1032" y="174">PREPARA CLIENTE</text><text class="s" x="1032" y="194">dati pronti</text>
+<path class="w" d="M945.0 180 L960.0 180" marker-end="url(#a)"/>
+<text class="lbl" x="561" y="232" text-anchor="middle">sì → salta il lavoro</text>
+<text class="eb" x="40" y="320">RAMO DOCUMENTO</text><text class="cap" x="40" y="346">Dall'offerta in PDF alla proforma</text>
+<rect class="b" x="40.0" y="397.0" width="140" height="66" rx="10"/>
+<text class="n" x="50.0" y="409.0">8</text>
+<text class="t" x="110" y="424">SCARICA PDF</text><text class="s" x="110" y="444">l'offerta del lavoro</text>
+<rect class="b" x="260.0" y="397.0" width="140" height="66" rx="10"/>
+<text class="n" x="270.0" y="409.0">8b</text>
+<text class="t" x="330" y="424">ESTRAI TESTO</text><text class="s" x="330" y="444">dal PDF</text>
+<path class="w" d="M180.0 430 L258.0 430" marker-end="url(#a)"/>
+<rect class="b" x="480.0" y="397.0" width="140" height="66" rx="10"/>
+<text class="n" x="490.0" y="409.0">8c</text>
+<text class="t" x="550" y="424">PULISCI</text><text class="s" x="550" y="444">solo i dati utili</text>
+<path class="w" d="M400.0 430 L478.0 430" marker-end="url(#a)"/>
+<rect class="b q" x="700.0" y="397.0" width="140" height="66" rx="10"/>
+<text class="n" x="710.0" y="409.0">9</text>
+<text class="t" x="770" y="424">TESTO VALIDO?</text><text class="s" x="770" y="444">si può leggere?</text>
+<path class="w" d="M620.0 430 L698.0 430" marker-end="url(#a)"/>
+<path class="w d" d="M1032 213.0 L1032 430 L842.0 430" marker-end="url(#ad)"/>
+<text class="lbl" x="1024" y="325.0" text-anchor="end">per ogni lavoro</text>
+<rect class="b" x="100.0" y="542.0" width="140" height="66" rx="10"/>
+<text class="n" x="110.0" y="554.0">9a</text>
+<text class="t" x="170" y="569">ESTRAI CON AI</text><text class="s" x="170" y="589">dati dell'offerta</text>
+<rect class="b" x="100.0" y="642.0" width="140" height="66" rx="10"/>
+<text class="n" x="110.0" y="654.0">9b</text>
+<text class="t" x="170" y="669">STRADA SENZA AI</text><text class="s" x="170" y="689">valori di base</text>
+<path class="w" d="M770 463.0 L770 505 L170 505 L170 540.0" marker-end="url(#a)"/>
+<text class="lbl" x="180" y="520">sì</text>
+<path class="w d" d="M170 505 L70.0 505 L70.0 675 L98.0 675" marker-end="url(#ad)"/>
+<text class="lbl" x="64.0" y="635" text-anchor="end">no</text>
+<rect class="b" x="350.0" y="592.0" width="140" height="66" rx="10"/>
+<text class="n" x="360.0" y="604.0">9c</text>
+<text class="t" x="420" y="619">VALIDA OUTPUT</text><text class="s" x="420" y="639">risposta affidabile?</text>
+<path class="w" d="M240.0 575 L280.0 575 L280.0 615 L348.0 615" marker-end="url(#a)"/>
+<path class="w d" d="M240.0 675 L280.0 675 L280.0 635 L348.0 635" marker-end="url(#ad)"/>
+<rect class="b" x="570.0" y="592.0" width="140" height="66" rx="10"/>
+<text class="n" x="580.0" y="604.0">10</text>
+<text class="t" x="640" y="619">DATI COMPLETI</text><text class="s" x="640" y="639">cliente e importi</text>
+<path class="w" d="M490.0 625 L568.0 625" marker-end="url(#a)"/>
+<rect class="b" x="790.0" y="592.0" width="140" height="66" rx="10"/>
+<text class="n" x="800.0" y="604.0">11</text>
+<text class="t" x="860" y="619">PREPARA</text><text class="s" x="860" y="639">il contenuto</text>
+<path class="w" d="M710.0 625 L788.0 625" marker-end="url(#a)"/>
+<rect class="b k" x="950.0" y="592.0" width="140" height="66" rx="10"/>
+<text class="n" x="960.0" y="604.0">11a</text>
+<text class="t" x="1020" y="619">CREA PROFORMA</text><text class="s" x="1020" y="639">già assegnata</text>
+<path class="w" d="M930.0 625 L948.0 625" marker-end="url(#a)"/>
+</svg>

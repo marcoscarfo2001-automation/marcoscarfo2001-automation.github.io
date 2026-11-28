@@ -93,7 +93,7 @@ const projects = [
     ],
     role: "Progettazione e sviluppo in coppia con un collega, documentazione tecnica.",
     gallery: [
-      ["assets/proforma-carta.jpg", "Il modello su carta"],
+      ["assets/proforma-flusso.svg", "Il flusso, ridisegnato dal foglio di progetto", true],
       ["assets/proforma-log.jpg", "Progettazione del registro"],
     ],
   },

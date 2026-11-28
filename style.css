@@ -662,6 +662,7 @@ p { text-wrap: pretty; }
   /* il ponte si mette in colonna: persone, io, tecnica */
   .bridge { grid-template-columns: 1fr; padding: var(--s4) var(--s3); }
   .side-tech { text-align: left; }
+  .side-tech li { flex-direction: row; }
   .bridge-lines { display: none; }
   .core { gap: var(--s3); padding: var(--s3) 0; border-block: 1px dashed var(--feature-line); }
   .om-wrap { width: 170px; }
