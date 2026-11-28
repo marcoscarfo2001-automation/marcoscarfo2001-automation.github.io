@@ -575,48 +575,99 @@ const bridge = document.getElementById("bridge");
 const bridgeSvg = document.getElementById("bridge-lines");
 // ---------- L'omino ----------
 // disegnato con forme semplici: tiene una linea per mano, sbatte le palpebre, saluta se lo tocchi
-const ominoSVG = () => `<svg class="omino" viewBox="0 0 220 256" aria-hidden="true">
-  <ellipse class="om-shadow" cx="110" cy="248" rx="50" ry="7"/>
+const ominoSVG = () => `<svg class="omino" viewBox="0 0 220 292" aria-hidden="true">
+  <ellipse class="om-shadow" cx="110" cy="284" rx="46" ry="6"/>
   <g class="om-body">
-    <rect class="om-pants" x="88" y="190" width="17" height="50" rx="8"/>
-    <rect class="om-pants" x="115" y="190" width="17" height="50" rx="8"/>
-    <ellipse class="om-shoe" cx="94" cy="242" rx="14" ry="7"/>
-    <ellipse class="om-shoe" cx="127" cy="242" rx="14" ry="7"/>
-    <path class="om-arm om-arm-l" d="M84 136 Q62 152 48 172"/>
-    <circle class="om-skin om-hand-l" cx="46" cy="174" r="9"/>
-    <rect class="om-skin" x="103" y="104" width="14" height="18" rx="6"/>
-    <rect class="om-hoodie" x="76" y="118" width="68" height="84" rx="26"/>
-    <rect class="om-pocket" x="92" y="168" width="36" height="16" rx="8"/>
-    <line class="om-string" x1="103" y1="126" x2="102" y2="146"/>
-    <line class="om-string" x1="117" y1="126" x2="118" y2="146"/>
-    <g class="om-arm-r"><path class="om-arm" d="M136 136 Q158 152 172 172"/><circle class="om-skin om-hand-r" cx="174" cy="174" r="9"/></g>
-    <circle class="om-skin" cx="74" cy="78" r="7"/>
-    <circle class="om-skin" cx="146" cy="78" r="7"/>
-    <circle class="om-skin" cx="110" cy="74" r="36"/>
-    <path class="om-hair" d="M74 72 C72 44 92 34 112 35 C134 35 150 48 146 72 C140 60 128 54 116 57 C106 50 90 55 80 66 Z"/>
-    <path class="om-hair" d="M104 38 Q110 24 124 28 Q114 31 113 39 Z"/>
-    <g class="om-eyes"><ellipse class="om-dark om-eye" cx="97" cy="79" rx="4.5" ry="5.5"/><ellipse class="om-dark om-eye" cx="123" cy="79" rx="4.5" ry="5.5"/></g>
-    <circle class="om-cheek" cx="89" cy="91" r="5"/>
-    <circle class="om-cheek" cx="131" cy="91" r="5"/>
-    <path class="om-smile" d="M101 92 Q110 100 119 92"/>
+    <rect class="om-suit" x="92" y="196" width="16" height="82" rx="7"/>
+    <rect class="om-suit" x="112" y="196" width="16" height="82" rx="7"/>
+    <ellipse class="om-shoe" cx="97" cy="279" rx="13" ry="6"/>
+    <ellipse class="om-shoe" cx="124" cy="279" rx="13" ry="6"/>
+    <path class="om-arm" d="M84 124 Q66 148 52 168"/>
+    <circle class="om-cuff" cx="53" cy="166" r="6"/>
+    <circle class="om-skin om-hand-l" cx="50" cy="172" r="8.5"/>
+    <rect class="om-skin" x="103" y="94" width="14" height="22" rx="6"/>
+    <rect class="om-suit" x="78" y="112" width="64" height="98" rx="20"/>
+    <path class="om-shirt" d="M96 112 L110 150 L124 112 Z"/>
+    <g class="om-tiegrp"><path class="om-tie" d="M106 115 L114 115 L112 123 L108 123 Z"/>
+    <path class="om-tie" d="M108 123 L112 123 L115.5 152 L110 159 L104.5 152 Z"/></g>
+    <path class="om-lapel" d="M96 112 L110 150 L95 134 L88 116 Z"/>
+    <path class="om-lapel" d="M124 112 L110 150 L125 134 L132 116 Z"/>
+    <path class="om-tie" d="M127 127 L136 127 L131.5 121 Z"/>
+    <circle class="om-lapel" cx="110" cy="170" r="2.4"/>
+    <circle class="om-lapel" cx="110" cy="185" r="2.4"/>
+    <g class="om-arm-r"><path class="om-arm" d="M136 124 Q154 148 168 168"/><circle class="om-cuff" cx="167" cy="166" r="6"/><circle class="om-skin om-hand-r" cx="170" cy="172" r="8.5"/></g>
+    <circle class="om-skin" cx="79" cy="73" r="6"/>
+    <circle class="om-skin" cx="141" cy="73" r="6"/>
+    <circle class="om-skin" cx="110" cy="69" r="32"/>
+    <g class="om-curls"><circle class="om-hair" cx="84" cy="56" r="12"/><circle class="om-hair" cx="92" cy="42" r="13"/><circle class="om-hair" cx="106" cy="35" r="14"/><circle class="om-hair" cx="121" cy="36" r="13"/><circle class="om-hair" cx="134" cy="45" r="13"/><circle class="om-hair" cx="140" cy="58" r="10"/><circle class="om-hair" cx="79" cy="67" r="8"/><circle class="om-hair" cx="98" cy="47" r="10"/><circle class="om-hair" cx="116" cy="45" r="10"/><circle class="om-hair" cx="129" cy="53" r="9"/><circle class="om-hair" cx="142" cy="69" r="6"/></g>
+    <path class="om-brow" d="M91 63 Q97 60 103 63"/>
+    <path class="om-brow" d="M117 63 Q123 60 129 63"/>
+    <g class="om-eyes"><ellipse class="om-dark om-eye" cx="97" cy="73" rx="4.2" ry="5.2"/><ellipse class="om-dark om-eye om-eye-r" cx="123" cy="73" rx="4.2" ry="5.2"/></g>
+    <circle class="om-cheek" cx="89" cy="85" r="5"/>
+    <circle class="om-cheek" cx="131" cy="85" r="5"/>
+    <path class="om-smile" d="M101 86 Q110 94 119 86"/>
   </g>
 </svg>`;
 document.querySelectorAll("[data-omino]").forEach((w) => w.insertAdjacentHTML("beforeend", ominoSVG()));
-const wave = (w) => { w.classList.remove("is-waving"); void w.offsetWidth; w.classList.add("is-waving"); };
-document.querySelectorAll("[data-omino]").forEach((w) => w.addEventListener("click", () => { wave(w); nextLine(); }));
+// ogni clic una reazione diversa, con la sua frase nel fumetto
+const reactions = [
+  ["is-waving", "Ciao, sono Marco!"],
+  ["is-jumping", "Partiamo?"],
+  ["is-winking", "Te lo spiego in due righe."],
+  ["is-tie", "Un attimo, sistemo la cravatta."],
+  ["is-curls", "I ricci non si toccano!"],
+  ["is-spin", "Un giro e torno al lavoro."],
+];
+const allReact = reactions.map((r) => r[0]);
+function react(w, cls) {
+  w.classList.remove(...allReact); void w.offsetWidth; w.classList.add(cls);
+  clearTimeout(w._rt); w._rt = setTimeout(() => w.classList.remove(cls), 1700);
+}
+const wave = (w) => react(w, "is-waving");
+let pauseLines = 0;
+function say(w, text) {
+  const bub = w.querySelector(".om-bubble");
+  bub.classList.add("is-out");
+  setTimeout(() => { bub.textContent = text; bub.classList.remove("is-out"); }, 220);
+}
+document.querySelectorAll("[data-omino]").forEach((w) => {
+  w.tabIndex = 0;
+  w.setAttribute("role", "button");
+  w.setAttribute("aria-label", "L'omino: cliccalo");
+  w.title = "Cliccami";
+  let k = 0;
+  const go = () => { const [cls, text] = reactions[k++ % reactions.length]; react(w, cls); say(w, text); pauseLines = Date.now() + 6000; };
+  w.addEventListener("click", go);
+  w.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+});
+// gli occhi seguono il puntatore, ovunque sia nella pagina
+let lookRaf = 0;
+addEventListener("pointermove", (e) => {
+  if (lookRaf) return;
+  lookRaf = requestAnimationFrame(() => {
+    lookRaf = 0;
+    document.querySelectorAll("[data-omino]").forEach((w) => {
+      const r = w.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
+      const dx = (e.clientX - (r.left + r.width / 2)) / 260, dy = (e.clientY - (r.top + r.height * 0.3)) / 260;
+      w.style.setProperty("--look", Math.max(-1, Math.min(1, dx)).toFixed(2));
+      w.style.setProperty("--look-y", Math.max(-1, Math.min(1, dy)).toFixed(2));
+    });
+  });
+}, { passive: true });
 // le domande che faccio prima di scrivere codice, una alla volta nel fumetto
 const omLines = ["Come lavori oggi?", "Dove perdi tempo?", "Disegniamolo su un foglio.", "Questo si può automatizzare.", "Te lo spiego semplice."];
 const omBubble = document.getElementById("om-bubble");
 let omIndex = 0;
 function nextLine() {
-  omBubble.classList.add("is-out");
-  setTimeout(() => { omIndex = (omIndex + 1) % omLines.length; omBubble.textContent = omLines[omIndex]; omBubble.classList.remove("is-out"); }, 260);
+  if (Date.now() < pauseLines) return;
+  omIndex = (omIndex + 1) % omLines.length;
+  say(omBubble.parentElement, omLines[omIndex]);
 }
 if (!reduceMotion) {
   setInterval(() => { if (!document.hidden) nextLine(); }, 2800);
   const contactOm = document.querySelector(".om-contact");
   new IntersectionObserver(([en]) => { if (en.isIntersecting) wave(contactOm); }, { threshold: 0.6 }).observe(contactOm);
-  setInterval(() => { const r = contactOm.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0) wave(contactOm); }, 6000);
+  setInterval(() => { const r = contactOm.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0 && !contactOm.matches(":hover")) wave(contactOm); }, 7000);
 }
 const bridgeOm = document.querySelector('[data-omino="bridge"]');
 const NS = "http://www.w3.org/2000/svg";

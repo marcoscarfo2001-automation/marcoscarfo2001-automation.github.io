@@ -15,6 +15,7 @@
   --cover-light: #e3eaff; --cover-rule: #c6d1f3;
   --feature: #1f45ff; --feature-ink: #ffffff; --feature-muted: #d4ddff; --feature-line: rgba(255,255,255,.22); --feature-accent: #a8e6ff;
   --shadow: rgba(16, 36, 120, .35);
+  --om-suit: #14245f; --om-lapel: #0b1747;
   color-scheme: light;
 }
 [data-pal="cobalto"] {
@@ -26,6 +27,7 @@
   --cover-light: #e1e8ff; --cover-rule: #c6d1f3;
   --feature: #0c1a5c; --feature-ink: #ffffff; --feature-muted: #b3c0f2; --feature-line: rgba(255,255,255,.14); --feature-accent: #9fe2ff;
   --shadow: rgba(6, 14, 60, .55);
+  --om-suit: #3a5cf0; --om-lapel: #2443c9;
   color-scheme: dark;
 }
 
@@ -200,29 +202,46 @@ p { text-wrap: pretty; }
 
 /* ---------- L'omino ---------- */
 /* sta nel mezzo del ponte: tiene una linea per mano, guarda la voce che indichi, ogni tanto saluta */
-.om-wrap { position: relative; width: clamp(170px, 16vw, 230px); padding-top: 64px; cursor: pointer; }
+.om-wrap { position: relative; width: clamp(190px, 18vw, 260px); border-radius: 20px; outline-offset: 6px; padding-top: 64px; cursor: pointer; }
 .omino { display: block; width: 100%; height: auto; overflow: visible; }
 .om-skin { fill: #f1c7a3; }
 .om-hair { fill: #2b201c; }
 .om-dark { fill: #17182b; }
-.om-hoodie { fill: var(--feature-ink); }
-.om-arm { fill: none; stroke: var(--feature-ink); stroke-width: 16; stroke-linecap: round; }
-.om-pants { fill: #0b1546; }
-.om-shoe { fill: var(--feature-accent); }
-.om-pocket { fill: rgba(11, 21, 70, .08); }
-.om-string { stroke: rgba(11, 21, 70, .25); stroke-width: 2.5; stroke-linecap: round; }
+.om-suit { fill: var(--om-suit); }
+.om-lapel { fill: var(--om-lapel); }
+.om-arm { fill: none; stroke: var(--om-suit); stroke-width: 15; stroke-linecap: round; }
+.om-shirt, .om-cuff { fill: #ffffff; }
+.om-tie { fill: #c48b8f; }
+.om-shoe { fill: #2a1f1c; }
+.om-brow { fill: none; stroke: #2b201c; stroke-width: 2.6; stroke-linecap: round; }
 .om-cheek { fill: #ff8c8c; opacity: .35; }
 .om-smile { fill: none; stroke: #17182b; stroke-width: 3; stroke-linecap: round; }
 .om-shadow { fill: rgba(0, 0, 0, .22); }
-.om-body { transform-box: view-box; transform-origin: 110px 240px; animation: om-bob 3.6s ease-in-out infinite; }
+.om-body { transform-box: view-box; transform-origin: 110px 280px; animation: om-bob 3.6s ease-in-out infinite; }
 @keyframes om-bob { 50% { transform: translateY(-4px); } }
-.om-eyes { transition: transform .35s var(--ease); transform: translateX(calc(var(--look, 0) * 4px)); }
+.om-eyes { transition: transform .25s var(--ease); transform: translate(calc(var(--look, 0) * 4px), calc(var(--look-y, 0) * 2.5px)); }
 .om-eye { transform-box: fill-box; transform-origin: center; animation: om-blink 4.8s infinite; }
 @keyframes om-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
-.om-arm-r { transform-box: view-box; transform-origin: 137px 134px; }
+.om-arm-r { transform-box: view-box; transform-origin: 136px 124px; }
 .om-wrap.is-waving .om-arm-r { animation: om-wave 1.6s var(--ease); }
+.om-wrap.is-jumping .om-body { animation: om-jump .8s var(--ease); }
+@keyframes om-jump { 30% { transform: translateY(-30px); } 55% { transform: translateY(0) scaleY(.93); } 72% { transform: translateY(-7px); } 100% { transform: none; } }
+.om-wrap.is-winking .om-eye-r { animation: om-wink 1.3s; }
+@keyframes om-wink { 15%, 70% { transform: scaleY(.1); } }
+.om-tiegrp, .om-curls { transform-box: view-box; }
+.om-tiegrp { transform-origin: 110px 116px; }
+.om-wrap.is-tie .om-tiegrp { animation: om-tie 1.2s var(--ease); }
+@keyframes om-tie { 15% { transform: rotate(16deg); } 35% { transform: rotate(-12deg); } 55% { transform: rotate(7deg); } 75% { transform: rotate(-3deg); } }
+.om-wrap.is-tie .om-arm-r { animation: om-fix 1.2s var(--ease); }
+@keyframes om-fix { 20%, 70% { transform: rotate(72deg); } }
+.om-curls { transform-origin: 110px 66px; }
+.om-wrap.is-curls .om-curls { animation: om-curls .9s var(--spring); }
+@keyframes om-curls { 25% { transform: scale(1.16, .9); } 50% { transform: scale(.94, 1.1); } 75% { transform: scale(1.05, .97); } }
+.om-wrap.is-spin .om-body { animation: om-spin .9s var(--ease); }
+@keyframes om-spin { 25% { transform: scaleX(0); } 50% { transform: scaleX(-1); } 75% { transform: scaleX(0); } }
+.om-wrap:hover .om-body { animation-duration: 1.8s; }
 @keyframes om-wave { 0%, 100% { transform: rotate(0); } 20%, 40%, 60% { transform: rotate(-128deg); } 30%, 50%, 70% { transform: rotate(-104deg); } }
-.om-bubble {
+.om-wrap > .om-bubble {
   position: absolute; left: 50%; top: 0; transform: translateX(-50%); margin: 0; white-space: nowrap;
   padding: 10px 16px; border-radius: 16px; background: var(--feature-ink); color: var(--feature);
   font-weight: 700; font-size: 15px; line-height: 1.2; box-shadow: 0 10px 24px -12px rgba(0,0,0,.5); transition: opacity .3s, transform .3s var(--spring);
@@ -639,7 +658,7 @@ p { text-wrap: pretty; }
   .bridge-lines { display: none; }
   .core { gap: var(--s3); padding: var(--s3) 0; border-block: 1px dashed var(--feature-line); }
   .om-wrap { width: 150px; }
-  .om-bubble { font-size: 14px; }
+  .om-wrap > .om-bubble { font-size: 14px; }
   .side ul { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 760px) {
