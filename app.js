@@ -547,38 +547,57 @@ renderAlbum();
 const bridge = document.getElementById("bridge");
 const bridgeSvg = document.getElementById("bridge-lines");
 // ---------- L'omino ----------
-// disegnato con forme semplici: tiene una linea per mano, sbatte le palpebre, saluta se lo tocchi
-const ominoSVG = () => `<svg class="omino" viewBox="0 0 220 292" aria-hidden="true">
-  <ellipse class="om-shadow" cx="110" cy="284" rx="46" ry="6"/>
+// un'illustrazione piatta con ombre leggere: tiene una linea per mano, sbatte le palpebre, segue il puntatore
+const ominoSVG = () => `<svg class="omino" viewBox="0 0 240 320" aria-hidden="true">
+  <ellipse class="om-shadow" cx="120" cy="309" rx="54" ry="7"/>
   <g class="om-body">
-    <rect class="om-suit" x="92" y="196" width="16" height="82" rx="7"/>
-    <rect class="om-suit" x="112" y="196" width="16" height="82" rx="7"/>
-    <ellipse class="om-shoe" cx="97" cy="279" rx="13" ry="6"/>
-    <ellipse class="om-shoe" cx="124" cy="279" rx="13" ry="6"/>
-    <path class="om-arm" d="M84 124 Q66 148 52 168"/>
-    <circle class="om-cuff" cx="53" cy="166" r="6"/>
-    <circle class="om-skin om-hand-l" cx="50" cy="172" r="8.5"/>
-    <rect class="om-skin" x="103" y="100" width="14" height="16" rx="6"/>
-    <rect class="om-suit" x="78" y="112" width="64" height="98" rx="16"/>
-    <path class="om-shirt" d="M94 112 L110 164 L126 112 Z"/>
-    <path class="om-tie" d="M106.5 114 L113.5 114 L112 123 L108 123 Z"/>
-    <path class="om-tie" d="M108 123.5 L112 123.5 L114.5 146 L110 152 L105.5 146 Z"/>
-    <path class="om-lapel" d="M94 112 L110 164 L96 146 L87 117 Z"/>
-    <path class="om-lapel" d="M126 112 L110 164 L124 146 L133 117 Z"/>
-    <circle class="om-lapel" cx="110" cy="176" r="2.4"/>
-    <circle class="om-lapel" cx="110" cy="190" r="2.4"/>
-    <g class="om-arm-r"><path class="om-arm" d="M136 124 Q154 148 168 168"/><circle class="om-cuff" cx="167" cy="166" r="6"/><circle class="om-skin om-hand-r" cx="170" cy="172" r="8.5"/></g>
-    <g transform="translate(0 6)">
-    <circle class="om-skin" cx="79" cy="73" r="6"/>
-    <circle class="om-skin" cx="141" cy="73" r="6"/>
-    <circle class="om-skin" cx="110" cy="69" r="32"/>
-    <g class="om-curls"><circle class="om-hair" cx="84" cy="56" r="12"/><circle class="om-hair" cx="92" cy="42" r="13"/><circle class="om-hair" cx="106" cy="35" r="14"/><circle class="om-hair" cx="121" cy="36" r="13"/><circle class="om-hair" cx="134" cy="45" r="13"/><circle class="om-hair" cx="140" cy="58" r="10"/><circle class="om-hair" cx="79" cy="67" r="8"/><circle class="om-hair" cx="98" cy="47" r="10"/><circle class="om-hair" cx="116" cy="45" r="10"/><circle class="om-hair" cx="129" cy="53" r="9"/><circle class="om-hair" cx="142" cy="69" r="6"/></g>
-    <path class="om-brow" d="M91 63 Q97 60 103 63"/>
-    <path class="om-brow" d="M117 63 Q123 60 129 63"/>
-    <g class="om-eyes"><ellipse class="om-dark om-eye" cx="97" cy="73" rx="4.2" ry="5.2"/><ellipse class="om-dark om-eye om-eye-r" cx="123" cy="73" rx="4.2" ry="5.2"/></g>
-    <circle class="om-cheek" cx="89" cy="85" r="5"/>
-    <circle class="om-cheek" cx="131" cy="85" r="5"/>
-    <path class="om-smile" d="M101 86 Q110 94 119 86"/>
+    <path class="om-shoe" d="M88 307 Q88 294 103 294 L114 294 Q119 294 119 300 L119 307 Z"/>
+    <path class="om-shoe" d="M121 307 L121 300 Q121 294 126 294 L137 294 Q152 294 152 307 Z"/>
+    <path class="om-suit" d="M100 210 L119 210 L118 297 L103 297 Z"/>
+    <path class="om-suit" d="M121 210 L140 210 L137 297 L122 297 Z"/>
+    <path class="om-shade" d="M121 210 L140 210 L137 297 L122 297 Z"/>
+    <path class="om-crease" d="M110 222 L110 290 M130 222 L129.5 290"/>
+    <path class="om-arm" d="M93 138 Q78 162 67 187"/>
+    <circle class="om-cuff" cx="65" cy="191" r="7"/>
+    <ellipse class="om-skin om-hand-l" cx="62" cy="198" rx="8" ry="9"/>
+    <rect class="om-skin" x="112" y="96" width="16" height="28" rx="7"/>
+    <path class="om-neckshade" d="M112 104 Q120 112 128 104 L128 112 Q120 118 112 112 Z"/>
+    <path class="om-suit" d="M84 134 Q86 124 98 121 L112 118 L128 118 L142 121 Q154 124 156 134 L152 214 Q150 222 140 222 L124 222 L120 206 L116 222 L100 222 Q90 222 88 214 Z"/>
+    <path class="om-shade" d="M120 118 L128 118 L142 121 Q154 124 156 134 L152 214 Q150 222 140 222 L124 222 L120 206 Z"/>
+    <path class="om-shirt" d="M104 117 L120 162 L136 117 Z"/>
+    <path class="om-collar" d="M105 117 L115 113 L118 129 Z M135 117 L125 113 L122 129 Z"/>
+    <path class="om-tie" d="M116 125 L124 125 L122.5 132 L117.5 132 Z M117.5 132 L122.5 132 L126 154 L120 161 L114 154 Z"/>
+    <path class="om-tieshade" d="M120 132 L122.5 132 L126 154 L120 161 Z"/>
+    <path class="om-lapel" d="M106 119 L120 162 L103 147 L95 130 L101 128 L97 122 Z"/>
+    <path class="om-lapel" d="M134 119 L120 162 L137 147 L145 130 L139 128 L143 122 Z"/>
+    <path class="om-pocket" d="M130 150 L145 148"/>
+    <circle class="om-lapel" cx="120" cy="176" r="2.6"/>
+    <circle class="om-lapel" cx="120" cy="192" r="2.6"/>
+    <g class="om-arm-r">
+      <path class="om-arm" d="M147 138 Q162 162 173 187"/>
+      <path class="om-arm om-arm-shade" d="M147 138 Q162 162 173 187"/>
+      <circle class="om-cuff" cx="175" cy="191" r="7"/>
+      <ellipse class="om-skin om-hand-r" cx="178" cy="198" rx="8" ry="9"/>
+    </g>
+    <g class="om-head">
+      <circle class="om-hair-back" cx="120" cy="56" r="0"/>
+      <g class="om-curls"><g class="om-hair-back"><circle cx="92" cy="50" r="15"/><circle cx="104" cy="36" r="16"/><circle cx="120" cy="31" r="17"/><circle cx="136" cy="36" r="16"/><circle cx="148" cy="50" r="15"/><circle cx="151" cy="64" r="11"/><circle cx="89" cy="64" r="11"/></g></g>
+      <ellipse class="om-skin" cx="90" cy="77" rx="6" ry="8"/>
+      <ellipse class="om-skin" cx="150" cy="77" rx="6" ry="8"/>
+      <ellipse class="om-ear" cx="90" cy="77" rx="3" ry="4.5"/>
+      <ellipse class="om-ear" cx="150" cy="77" rx="3" ry="4.5"/>
+      <ellipse class="om-skin" cx="120" cy="73" rx="30" ry="33"/>
+      <path class="om-jaw" d="M136 96 Q148 86 150 70 Q150 92 132 104 Z"/>
+      <g class="om-curls"><g class="om-hair"><circle cx="98" cy="44" r="10"/><circle cx="110" cy="37" r="10"/><circle cx="122" cy="35" r="10"/><circle cx="134" cy="39" r="10"/><circle cx="144" cy="49" r="9"/><circle cx="94" cy="56" r="8"/><circle cx="147" cy="61" r="7"/><circle cx="104" cy="48" r="8"/><circle cx="118" cy="45" r="8"/><circle cx="131" cy="47" r="8"/></g><path class="om-shine" d="M105 36 q4 -4 8 0 M123 31 q4 -4 8 0 M138 43 q3 -4 7 -1"/></g>
+      <path class="om-brow" d="M101 63 Q107 59 113 62 M127 62 Q133 59 139 63"/>
+      <g class="om-eyes">
+        <g class="om-eye"><ellipse class="om-dark" cx="107" cy="73" rx="4" ry="4.8"/><circle class="om-glint" cx="108.6" cy="71.2" r="1.3"/></g>
+        <g class="om-eye om-eye-r"><ellipse class="om-dark" cx="133" cy="73" rx="4" ry="4.8"/><circle class="om-glint" cx="134.6" cy="71.2" r="1.3"/></g>
+      </g>
+      <path class="om-nose" d="M120 77 Q117 84 121 85"/>
+      <circle class="om-cheek" cx="99" cy="86" r="5.5"/>
+      <circle class="om-cheek" cx="141" cy="86" r="5.5"/>
+      <path class="om-mouth" d="M110 89 Q120 99 130 89 Q120 93 110 89 Z"/>
     </g>
   </g>
 </svg>`;
@@ -597,19 +616,22 @@ function react(w, cls) {
   clearTimeout(w._rt); w._rt = setTimeout(() => w.classList.remove(cls), 1700);
 }
 const wave = (w) => react(w, "is-waving");
-let pauseLines = 0;
-function say(w, text) {
+// il fumetto compare ogni tanto, resta qualche secondo e poi sparisce
+function say(w, text, ms = 3200) {
   const bub = w.querySelector(".om-bubble");
+  clearTimeout(w._bt);
   bub.classList.add("is-out");
-  setTimeout(() => { bub.textContent = text; bub.classList.remove("is-out"); }, 220);
+  setTimeout(() => { bub.textContent = text; bub.classList.remove("is-out"); }, 200);
+  w._bt = setTimeout(() => bub.classList.add("is-out"), ms);
 }
+let pauseLines = 0;
 document.querySelectorAll("[data-omino]").forEach((w) => {
   w.tabIndex = 0;
   w.setAttribute("role", "button");
   w.setAttribute("aria-label", "L'omino: cliccalo");
   w.title = "Cliccami";
   let k = 0;
-  const go = () => { const [cls, text] = reactions[k++ % reactions.length]; react(w, cls); say(w, text); pauseLines = Date.now() + 6000; };
+  const go = () => { const [cls, text] = reactions[k++ % reactions.length]; react(w, cls); say(w, text, 2600); pauseLines = Date.now() + 9000; };
   w.addEventListener("click", go);
   w.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
 });
@@ -627,20 +649,22 @@ addEventListener("pointermove", (e) => {
     });
   });
 }, { passive: true });
-// le domande che faccio prima di scrivere codice, una alla volta nel fumetto
+// le domande che faccio prima di scrivere codice, una ogni tanto
 const omLines = ["Come lavori oggi?", "Dove perdi tempo?", "Disegniamolo su un foglio.", "Questo si può automatizzare.", "Te lo spiego semplice."];
 const omBubble = document.getElementById("om-bubble");
-let omIndex = 0;
+let omIndex = -1;
 function nextLine() {
-  if (Date.now() < pauseLines) return;
+  if (Date.now() < pauseLines || document.hidden) return;
+  const r = omBubble.parentElement.getBoundingClientRect();
+  if (r.bottom < 0 || r.top > innerHeight) return;
   omIndex = (omIndex + 1) % omLines.length;
   say(omBubble.parentElement, omLines[omIndex]);
 }
+const contactOm = document.querySelector(".om-contact");
 if (!reduceMotion) {
-  setInterval(() => { if (!document.hidden) nextLine(); }, 2800);
-  const contactOm = document.querySelector(".om-contact");
-  new IntersectionObserver(([en]) => { if (en.isIntersecting) wave(contactOm); }, { threshold: 0.6 }).observe(contactOm);
-  setInterval(() => { const r = contactOm.getBoundingClientRect(); if (r.top < innerHeight && r.bottom > 0 && !contactOm.matches(":hover")) wave(contactOm); }, 7000);
+  setInterval(nextLine, 12000);
+  new IntersectionObserver(([en], obs) => { if (en.isIntersecting) { setTimeout(nextLine, 900); obs.disconnect(); } }, { threshold: 0.5 }).observe(omBubble.parentElement);
+  new IntersectionObserver(([en]) => { if (en.isIntersecting) { wave(contactOm); say(contactOm, "Ciao!", 2400); } }, { threshold: 0.6 }).observe(contactOm);
 }
 const bridgeOm = document.querySelector('[data-omino="bridge"]');
 const NS = "http://www.w3.org/2000/svg";

@@ -194,31 +194,44 @@ p { text-wrap: pretty; }
 /* sta nel mezzo del ponte: tiene una linea per mano, guarda la voce che indichi, ogni tanto saluta */
 .om-wrap { position: relative; width: clamp(190px, 18vw, 260px); border-radius: 20px; outline-offset: 6px; padding-top: 64px; cursor: pointer; }
 .omino { display: block; width: 100%; height: auto; overflow: visible; }
-.om-skin { fill: #f1c7a3; }
-.om-hair { fill: #2b201c; }
-.om-dark { fill: #17182b; }
+.om-skin { fill: #f2c6a0; }
+.om-ear { fill: #e2a983; }
+.om-jaw { fill: rgba(170, 95, 60, .12); }
+.om-neckshade { fill: rgba(150, 80, 50, .18); }
+.om-hair-back { fill: #22150e; }
+.om-hair { fill: #36241a; }
+.om-shine { fill: none; stroke: #6a4a37; stroke-width: 2.2; stroke-linecap: round; }
+.om-brow { fill: none; stroke: #22150e; stroke-width: 3.2; stroke-linecap: round; }
+.om-dark { fill: #1b1a2e; }
+.om-glint { fill: #fff; }
+.om-nose { fill: none; stroke: rgba(160, 90, 60, .55); stroke-width: 2; stroke-linecap: round; }
+.om-mouth { fill: #8c3a3a; }
+.om-cheek { fill: #f08f86; opacity: .3; }
 .om-suit { fill: var(--om-suit); }
+.om-shade { fill: rgba(0, 0, 0, .14); }
+.om-crease { fill: none; stroke: rgba(255, 255, 255, .08); stroke-width: 1.5; }
 .om-lapel { fill: var(--om-lapel); }
-.om-arm { fill: none; stroke: var(--om-suit); stroke-width: 15; stroke-linecap: round; }
+.om-pocket { fill: none; stroke: var(--om-lapel); stroke-width: 2.4; stroke-linecap: round; }
+.om-arm { fill: none; stroke: var(--om-suit); stroke-width: 17; stroke-linecap: round; }
+.om-arm-shade { stroke: rgba(0, 0, 0, .14); }
 .om-shirt, .om-cuff { fill: #ffffff; }
+.om-collar { fill: #eef1f8; }
 .om-tie { fill: #c48b8f; }
-.om-shoe { fill: #2a1f1c; }
-.om-brow { fill: none; stroke: #2b201c; stroke-width: 2.6; stroke-linecap: round; }
-.om-cheek { fill: #ff8c8c; opacity: .35; }
-.om-smile { fill: none; stroke: #17182b; stroke-width: 3; stroke-linecap: round; }
-.om-shadow { fill: rgba(0, 0, 0, .22); }
-.om-body { transform-box: view-box; transform-origin: 110px 280px; animation: om-bob 3.6s ease-in-out infinite; }
+.om-tieshade { fill: rgba(0, 0, 0, .1); }
+.om-shoe { fill: #2b1d18; }
+.om-shadow { fill: rgba(0, 0, 0, .2); }
+.om-body { transform-box: view-box; transform-origin: 120px 306px; animation: om-bob 3.6s ease-in-out infinite; }
 @keyframes om-bob { 50% { transform: translateY(-4px); } }
 .om-eyes { transition: transform .25s var(--ease); transform: translate(calc(var(--look, 0) * 4px), calc(var(--look-y, 0) * 2.5px)); }
 .om-eye { transform-box: fill-box; transform-origin: center; animation: om-blink 4.8s infinite; }
 @keyframes om-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
-.om-arm-r { transform-box: view-box; transform-origin: 136px 124px; }
+.om-arm-r { transform-box: view-box; transform-origin: 147px 138px; }
 .om-wrap.is-waving .om-arm-r { animation: om-wave 1.6s var(--ease); }
 .om-wrap.is-jumping .om-body { animation: om-jump .8s var(--ease); }
 @keyframes om-jump { 30% { transform: translateY(-30px); } 55% { transform: translateY(0) scaleY(.93); } 72% { transform: translateY(-7px); } 100% { transform: none; } }
 .om-wrap.is-winking .om-eye-r { animation: om-wink 1.3s; }
 @keyframes om-wink { 15%, 70% { transform: scaleY(.1); } }
-.om-curls { transform-box: view-box; transform-origin: 110px 66px; }
+.om-curls { transform-box: view-box; transform-origin: 120px 52px; }
 .om-wrap.is-curls .om-curls { animation: om-curls .9s var(--spring); }
 @keyframes om-curls { 25% { transform: scale(1.16, .9); } 50% { transform: scale(.94, 1.1); } 75% { transform: scale(1.05, .97); } }
 .om-wrap.is-spin .om-body { animation: om-spin .9s var(--ease); }
@@ -232,7 +245,7 @@ p { text-wrap: pretty; }
 }
 .om-bubble::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px; background: inherit; transform: translateX(-50%) rotate(45deg); border-radius: 3px; }
 .om-bubble.is-out { opacity: 0; transform: translateX(-50%) translateY(6px) scale(.96); }
-.om-contact { position: absolute; z-index: 1; right: 330px; bottom: -6px; }
+.om-contact { position: relative; z-index: 1; grid-column: 2; grid-row: 1; align-self: end; margin-bottom: calc(-1 * clamp(32px, 5vw, 72px) - 4px); margin-right: clamp(0px, 8vw, 140px); }
 .om-contact .om-bubble { top: 6px; }
 
 /* una frase mia, sotto il ponte */
@@ -556,8 +569,8 @@ p { text-wrap: pretty; }
 
 /* ---------- Contatti ---------- */
 .contact { padding: var(--s5) var(--pad-x); }
-.contact-card { padding: clamp(32px, 5vw, 72px); min-height: 500px; display: flex; align-items: center; }
-.contact-body { position: relative; z-index: 1; max-width: 780px; min-width: 0; }
+.contact-card { padding: clamp(32px, 5vw, 72px); min-height: 500px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s4); align-items: center; }
+.contact-body { position: relative; z-index: 1; max-width: 780px; min-width: 0; grid-column: 1; grid-row: 1; }
 .contact-title { font-size: calc(var(--display-k) * clamp(40px, 5.4vw, 84px)); margin: 0 0 var(--s4); }
 .mail { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
 .mail-link { font-size: min(clamp(20px, 2.6vw, 34px), 5.4vw); font-weight: 700; text-decoration: none; overflow-wrap: anywhere; border-bottom: 2px solid var(--feature-line); transition: border-color .25s; }
@@ -679,8 +692,8 @@ p { text-wrap: pretty; }
   .lg-when { grid-row: 1; }
   .lg-tag { grid-row: 1; grid-column: 2; }
   .ledger li::before { display: none; }
-  .om-contact { right: 16px; bottom: -4px; }
-  .contact-card { padding-bottom: 300px; }
+  .contact-card { grid-template-columns: minmax(0, 1fr); }
+  .om-contact { grid-column: 1; grid-row: 2; justify-self: center; margin-right: 0; }
   .hero { grid-template-columns: 1fr; padding-top: var(--s3); }
   .hero-name { font-size: calc(var(--display-k) * clamp(54px, 23vw, 130px)); }
   .hero-lede { margin-bottom: var(--s3); }
@@ -718,7 +731,6 @@ p { text-wrap: pretty; }
 @media (max-width: 420px) {
   .contact-title { font-size: calc(var(--display-k) * 9.4vw); }
   .mail-link { font-size: 4.9vw; }
-  .contact-card { padding-bottom: 300px; }
   .scale-readout { grid-template-columns: 1fr; gap: var(--s2); margin-top: var(--s3); }
   .scale-class { font-size: 26px; }
   .scale-bands span { font-size: 0; }
