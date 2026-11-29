@@ -635,20 +635,6 @@ document.querySelectorAll("[data-omino]").forEach((w) => {
   w.addEventListener("click", go);
   w.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
 });
-// gli occhi seguono il puntatore, ovunque sia nella pagina
-let lookRaf = 0;
-addEventListener("pointermove", (e) => {
-  if (lookRaf) return;
-  lookRaf = requestAnimationFrame(() => {
-    lookRaf = 0;
-    document.querySelectorAll("[data-omino]").forEach((w) => {
-      const r = w.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return;
-      const dx = (e.clientX - (r.left + r.width / 2)) / 260, dy = (e.clientY - (r.top + r.height * 0.3)) / 260;
-      w.style.setProperty("--look", Math.max(-1, Math.min(1, dx)).toFixed(2));
-      w.style.setProperty("--look-y", Math.max(-1, Math.min(1, dy)).toFixed(2));
-    });
-  });
-}, { passive: true });
 // le domande che faccio prima di scrivere codice, una ogni tanto
 const omLines = ["Come lavori oggi?", "Dove perdi tempo?", "Disegniamolo su un foglio.", "Questo si può automatizzare.", "Te lo spiego semplice."];
 const omBubble = document.getElementById("om-bubble");
