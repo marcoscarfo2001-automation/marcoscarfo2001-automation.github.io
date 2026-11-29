@@ -608,7 +608,7 @@ const reactions = [
   ["is-jumping", "Partiamo?"],
   ["is-winking", "Te lo spiego in due righe."],
   ["is-curls", "I ricci non si toccano!"],
-  ["is-spin", "Un giro e torno al lavoro."],
+  ["is-spin", "Guardo sempre le cose da più lati."],
 ];
 const allReact = reactions.map((r) => r[0]);
 function react(w, cls) {
