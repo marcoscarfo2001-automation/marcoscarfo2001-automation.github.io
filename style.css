@@ -245,7 +245,7 @@ p { text-wrap: pretty; }
 }
 .om-bubble::after { content: ""; position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px; background: inherit; transform: translateX(-50%) rotate(45deg); border-radius: 3px; }
 .om-bubble.is-out { opacity: 0; transform: translateX(-50%) translateY(6px) scale(.96); }
-.om-contact { position: relative; z-index: 1; grid-column: 2; grid-row: 1; align-self: end; margin-bottom: calc(-1 * clamp(32px, 5vw, 72px) - 4px); margin-right: clamp(0px, 8vw, 140px); }
+.om-contact { position: relative; z-index: 1; grid-column: 2; grid-row: 1; align-self: end; margin-bottom: calc(-1 * clamp(32px, 5vw, 72px) - 4px); margin-right: clamp(0px, 16vw, 230px); }
 .om-contact .om-bubble { top: 6px; }
 
 /* una frase mia, sotto il ponte */
@@ -706,7 +706,7 @@ p { text-wrap: pretty; }
   .steps { padding-left: 84px; gap: var(--s4); }
   .step-dot { left: -84px; width: 46px; height: 46px; font-size: 20px; }
   .steps li:nth-child(even) .step-dot { left: -60px; }
-  .contact-deck { width: 200px; right: -110px; top: auto; bottom: -80px; transform: none; opacity: .55; }
+  .contact-deck { width: 180px; right: -120px; top: auto; bottom: -70px; transform: none; opacity: .5; }
   .criteria { grid-template-columns: 1fr; }
   .m-cols { grid-template-columns: 1fr; gap: var(--s3); }
   .modal-body { padding: var(--s4) var(--s3) var(--s3); }
