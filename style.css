@@ -128,14 +128,14 @@ p { text-wrap: pretty; }
 @keyframes spin { to { transform: rotate(1turn); } }
 /* un tappetino da lavoro a quadretti, inclinato e tagliato dal bordo: le carte ci appoggiano sopra */
 .mat {
-  --g: color-mix(in srgb, var(--accent) 30%, transparent); --g2: color-mix(in srgb, var(--accent) 14%, transparent);
+  --g: color-mix(in srgb, var(--accent) 17%, transparent); --g2: color-mix(in srgb, var(--accent) 7%, transparent);
   position: absolute; z-index: 0; width: min(780px, 62vw); aspect-ratio: 1.05; left: 50%; top: 48%;
   transform: translate(-38%, -50%) rotate(-8deg); border-radius: 40px; pointer-events: none;
-  background-color: color-mix(in srgb, var(--accent) 11%, var(--bg));
+  background-color: color-mix(in srgb, var(--accent) 6%, var(--bg));
   background-image: linear-gradient(var(--g) 1.5px, transparent 1.5px), linear-gradient(90deg, var(--g) 1.5px, transparent 1.5px),
     linear-gradient(var(--g2) 1px, transparent 1px), linear-gradient(90deg, var(--g2) 1px, transparent 1px);
   background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; background-position: -1px -1px;
-  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
   animation: mat-drift 14s ease-in-out infinite alternate;
 }
 @keyframes mat-drift { to { transform: translate(-38%, -51.5%) rotate(-5deg); } }
@@ -203,7 +203,6 @@ p { text-wrap: pretty; }
 .omino { display: block; width: 100%; height: auto; overflow: visible; }
 .om-skin { fill: #f2c6a0; }
 .om-ear { fill: #e2a983; }
-.om-finger { fill: none; stroke: rgba(160, 90, 60, .35); stroke-width: 1.2; stroke-linecap: round; }
 .om-jaw { fill: rgba(170, 95, 60, .12); }
 .om-neckshade { fill: rgba(150, 80, 50, .18); }
 .om-hair-back { fill: #22150e; }
