@@ -559,7 +559,7 @@ const ominoSVG = () => `<svg class="omino" viewBox="0 0 240 320" aria-hidden="tr
     <path class="om-crease" d="M110 222 L110 290 M130 222 L129.5 290"/>
     <path class="om-arm" d="M93 138 Q78 162 67 187"/>
     <circle class="om-cuff" cx="65" cy="191" r="7"/>
-    <ellipse class="om-skin om-hand-l" cx="62" cy="198" rx="8" ry="9"/>
+    <g class="om-hand-l" transform="translate(63 197) rotate(26)"><path class="om-skin" d="M-7.5 -7 Q-9 7 -1 10 Q8 10 7.5 -7 Z"/><ellipse class="om-skin" cx="7" cy="-2" rx="3.4" ry="5.2" transform="rotate(-28 7 -2)"/><path class="om-finger" d="M-3 3 L-3 8 M1 3.5 L1 9 M4.5 3 L4.5 7.5"/></g>
     <rect class="om-skin" x="112" y="96" width="16" height="28" rx="7"/>
     <path class="om-neckshade" d="M112 104 Q120 112 128 104 L128 112 Q120 118 112 112 Z"/>
     <path class="om-suit" d="M84 134 Q86 124 98 121 L112 118 L128 118 L142 121 Q154 124 156 134 L152 214 Q150 222 140 222 L124 222 L120 206 L116 222 L100 222 Q90 222 88 214 Z"/>
@@ -577,7 +577,7 @@ const ominoSVG = () => `<svg class="omino" viewBox="0 0 240 320" aria-hidden="tr
       <path class="om-arm" d="M147 138 Q162 162 173 187"/>
       <path class="om-arm om-arm-shade" d="M147 138 Q162 162 173 187"/>
       <circle class="om-cuff" cx="175" cy="191" r="7"/>
-      <ellipse class="om-skin om-hand-r" cx="178" cy="198" rx="8" ry="9"/>
+      <g class="om-hand-r" transform="translate(177 197) rotate(-26)"><path class="om-skin" d="M-7.5 -7 Q-9 7 -1 10 Q8 10 7.5 -7 Z"/><ellipse class="om-skin" cx="-7" cy="-2" rx="3.4" ry="5.2" transform="rotate(28 -7 -2)"/><path class="om-finger" d="M-3 3 L-3 8 M1 3.5 L1 9 M4.5 3 L4.5 7.5"/></g>
     </g>
     <g class="om-head">
       <circle class="om-hair-back" cx="120" cy="56" r="0"/>

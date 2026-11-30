@@ -125,13 +125,20 @@ p { text-wrap: pretty; }
 
 /* il mazzo, con un'orbita grande che esce dallo schermo */
 .hero-stage { position: relative; display: grid; justify-items: center; gap: var(--s3); padding: var(--s3) 0; }
-.orbit { position: absolute; z-index: 0; width: min(760px, 62vw); aspect-ratio: 1; left: 50%; top: 46%; transform: translate(-42%, -50%); border-radius: 50%; background: radial-gradient(closest-side, var(--bg-2), transparent 100%); pointer-events: none; }
-.orbit::before, .orbit::after { content: ""; position: absolute; border-radius: 50%; border: 1.5px solid var(--line); }
-.orbit::before { inset: 6%; }
-.orbit::after { inset: 22%; border-style: dashed; animation: spin 60s linear infinite; }
-.orbit i { position: absolute; inset: 6%; animation: spin 14s linear infinite; }
-.orbit i::after { content: ""; position: absolute; left: 50%; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 25%, transparent); }
 @keyframes spin { to { transform: rotate(1turn); } }
+/* un tappetino da lavoro a quadretti, inclinato e tagliato dal bordo: le carte ci appoggiano sopra */
+.mat {
+  --g: color-mix(in srgb, var(--accent) 20%, transparent); --g2: color-mix(in srgb, var(--accent) 9%, transparent);
+  position: absolute; z-index: 0; width: min(780px, 62vw); aspect-ratio: 1.05; left: 50%; top: 48%;
+  transform: translate(-38%, -50%) rotate(-8deg); border-radius: 40px; pointer-events: none;
+  background-color: color-mix(in srgb, var(--accent) 7%, var(--bg));
+  background-image: linear-gradient(var(--g) 1.5px, transparent 1.5px), linear-gradient(90deg, var(--g) 1.5px, transparent 1.5px),
+    linear-gradient(var(--g2) 1px, transparent 1px), linear-gradient(90deg, var(--g2) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; background-position: -1px -1px;
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+  animation: mat-drift 14s ease-in-out infinite alternate;
+}
+@keyframes mat-drift { to { transform: translate(-38%, -51.5%) rotate(-5deg); } }
 
 .stack { --card-w: clamp(250px, 25vw, 360px); position: relative; z-index: 1; width: var(--card-w); aspect-ratio: 360 / 548; outline: none; touch-action: pan-y; }
 .stack .card { position: absolute; inset: 0; width: 100%; transition: transform .8s var(--ease), opacity .6s var(--ease); }
@@ -196,6 +203,7 @@ p { text-wrap: pretty; }
 .omino { display: block; width: 100%; height: auto; overflow: visible; }
 .om-skin { fill: #f2c6a0; }
 .om-ear { fill: #e2a983; }
+.om-finger { fill: none; stroke: rgba(160, 90, 60, .35); stroke-width: 1.2; stroke-linecap: round; }
 .om-jaw { fill: rgba(170, 95, 60, .12); }
 .om-neckshade { fill: rgba(150, 80, 50, .18); }
 .om-hair-back { fill: #22150e; }
@@ -699,7 +707,7 @@ p { text-wrap: pretty; }
   .hero-lede { margin-bottom: var(--s3); }
   .hero-stage { margin-top: var(--s4); padding-top: var(--s2); }
   .stack { --card-w: min(300px, 78vw); }
-  .orbit { width: 130vw; transform: translate(-50%, -50%); }
+  .mat { width: 135vw; transform: translate(-50%, -50%) rotate(-8deg); animation: none; }
   .method { display: block; }
   .method-head { position: static; }
   .method-track { margin-top: var(--s4); }
