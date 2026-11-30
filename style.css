@@ -128,14 +128,14 @@ p { text-wrap: pretty; }
 @keyframes spin { to { transform: rotate(1turn); } }
 /* un tappetino da lavoro a quadretti, inclinato e tagliato dal bordo: le carte ci appoggiano sopra */
 .mat {
-  --g: color-mix(in srgb, var(--accent) 20%, transparent); --g2: color-mix(in srgb, var(--accent) 9%, transparent);
+  --g: color-mix(in srgb, var(--accent) 30%, transparent); --g2: color-mix(in srgb, var(--accent) 14%, transparent);
   position: absolute; z-index: 0; width: min(780px, 62vw); aspect-ratio: 1.05; left: 50%; top: 48%;
   transform: translate(-38%, -50%) rotate(-8deg); border-radius: 40px; pointer-events: none;
-  background-color: color-mix(in srgb, var(--accent) 7%, var(--bg));
+  background-color: color-mix(in srgb, var(--accent) 11%, var(--bg));
   background-image: linear-gradient(var(--g) 1.5px, transparent 1.5px), linear-gradient(90deg, var(--g) 1.5px, transparent 1.5px),
     linear-gradient(var(--g2) 1px, transparent 1px), linear-gradient(90deg, var(--g2) 1px, transparent 1px);
   background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px; background-position: -1px -1px;
-  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%); mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+  -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%); mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
   animation: mat-drift 14s ease-in-out infinite alternate;
 }
 @keyframes mat-drift { to { transform: translate(-38%, -51.5%) rotate(-5deg); } }
