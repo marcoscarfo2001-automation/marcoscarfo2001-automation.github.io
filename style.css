@@ -59,7 +59,7 @@ img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 button { font: inherit; color: inherit; }
 h1, h2, h3 { font-family: var(--f-display); font-weight: var(--w-display); letter-spacing: var(--ls-display); line-height: var(--lh-display); margin: 0; text-wrap: balance; }
-p { text-wrap: pretty; }
+p { text-wrap: balance; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 
 .kicker { font-family: var(--f-label); font-size: var(--t-s); font-weight: 600; letter-spacing: .02em; color: var(--accent); margin: 0 0 var(--s2); }
